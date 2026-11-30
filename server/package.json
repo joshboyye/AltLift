@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "nodemon index.js",
     "start": "node index.js",
-    "seed": "node seed/seedExercises.js"
+    "seed:exercises": "node seed/seedExercises.js",
+    "seed:users": "node seed/seedUsers.js"
   },
   "keywords": [],
   "author": "",

@@ -70,16 +70,64 @@ export const registerUser = async (req, res) => {
 // POST /api/users/login
 export const loginUser = async (req,res) => {
     try {
-        const { username, email, password } = req.body
+        const { login, password } = req.body
         
         //Validate required email & password
         // Add (!username && !email) to check for both when trying to login
-        if (!email || !password) {
+        if (!login || !password) {
             return res.status(400).json({
-                error: "Email and password are required"
+                error: "Username/email and password are required"
             })
         }
 
+        // Find user by username or email
+        const user = await User.findOne({
+            $or: [
+                { username: login.trim() },
+                { email: login.trim().toLowercase() }
+            ]
+        })
 
+        if (!user) {
+            return res.status(401).json({
+                error: "Invalid username/email or password."
+            })
+        }
+
+        // Compare submitted password with stored hash
+        const passwordMatch = await bcrypt.compare(
+            password,
+            user.password
+        )
+
+        if (!passwordMatch) {
+            return res.status(401).json({
+                error: "Invalid username/email or password."
+            })
+        }
+
+        // Generate JWT
+        const token = jwt.sign(
+            { userId: user/_id },
+            process.env.JWT_SECRET,
+            { expiresIn: "7d" }
+        )
+
+        // Successful login
+        res/status(200).json({
+            message: "Login successful.",
+            token,
+            user: {
+                id: user._id,
+                username: user.username,
+                email: user.email
+            }
+        })
+    } catch (err) {
+        console.error("Login error:", err)
+
+        res.status(500).json({
+            error: "Failed to log in."
+        })
     }
 }
