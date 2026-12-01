@@ -1,4 +1,3 @@
-import React from "react";
 import "./ExerciseCard.css";
 
 export default function ExerciseCard({
@@ -27,6 +26,10 @@ export default function ExerciseCard({
           type="button"
           className="favorite-button"
           onClick={() => onToggleFavorite?.(exercise)}
+          aria-pressed={isFavorite}
+          aria-label={`${isFavorite ? "Remove" : "Add"} ${name} ${
+            isFavorite ? "from" : "to"
+          } favorites`}
         >
           {isFavorite ? "❤️" : "🤍"}
         </button>
@@ -37,17 +40,36 @@ export default function ExerciseCard({
 
       <div className="card-body">
         <p>
-          {level} - {primaryMuscles}
+          {level}
+          {pattern ? ` · ${pattern}` : ""}
+          {primaryMuscles.length ? ` · ${primaryMuscles.join(", ")}` : ""}
         </p>
-        <h2 className="card-title">{exercise.name}</h2>
-        <p className="card-subtitle">{exercise.equipment}</p>
-        <p className="card-description">{exercise.description}</p>
+        <h2 className="card-title">{name}</h2>
+        <p className="card-subtitle">{equipment.join(", ")}</p>
+        <p className="card-description">{description}</p>
+        {secondaryMuscles.length > 0 && (
+          <p className="card-secondary">
+            Also works: {secondaryMuscles.join(", ")}
+          </p>
+        )}
       </div>
 
       <div className="card-bottom">
-        <a>View Exercise</a>
+        <button
+          type="button"
+          className="view-button"
+          onClick={() => onViewExercise?.(exercise)}
+        >
+          View Exercise
+        </button>
         <span>
-          <button className="add-button">Add+</button>
+          <button
+            type="button"
+            className="add-button"
+            onClick={() => onAddExercise?.(exercise)}
+          >
+            Add+
+          </button>
         </span>
       </div>
     </article>

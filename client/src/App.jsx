@@ -1,11 +1,11 @@
 // App entry component: connects the account preview to the workout preview using # routes.
 import AuthPage from "./components/auth/AuthPage.jsx";
-import WorkoutPreview from "./components/profile/WorkoutPreview.jsx";
+import WorkoutPreview from "./components/training/WorkoutPreview.jsx";
 import ProfilePage from "./components/profile/ProfilePage.jsx";
+// import ExerciseLibrary from "./components/exercise-library/ExerciseLibrary.jsx";
 import SavedExercises from "./components/saved-exercises/SavedExercises.jsx";
 // import ExerciseCard from "./components/cards/ExerciseCard.jsx";
 import { useEffect, useState } from "react";
-
 
 const paths = {
   dumbbell: "M6 9v6M18 9v6M3 10v4M21 10v4M6 12h12",
@@ -152,6 +152,7 @@ export default function App() {
     return () => window.removeEventListener("hashchange", update);
   }, []);
   if (hash === "#profile") return <ProfilePage />;
+  // if (hash === "#exercise-library") return <ExerciseLibrary />;
   if (hash === "#saved-exercises") return <SavedExercises />;
   // if (hash === "#test") return <ExerciseCard />;
 

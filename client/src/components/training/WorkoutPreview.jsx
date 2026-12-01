@@ -17,17 +17,11 @@ import {
   eligibleSwaps,
   blockedItems,
 } from "./trainingFeatures";
+import TrainingSidebar from "./TrainingSidebar.jsx";
+import { navigation } from "./trainingNavigation.js";
 import "./WorkoutPreview.css";
 import "./TrainingFeatures.css";
 
-// Each navigation entry contains the URL hash, the label shown to users, and a small text icon.
-const navigation = [
-  ["workout", "My workouts", "▦"],
-  ["gym", "My equipment", "⇄"],
-  ["profile", "My profile", "◉"],
-  ["movement", "Movement preferences", "☷"],
-  ["programs", "Saved programs", "♡"],
-];
 // Read the current training page from the URL; use the workout screen if the hash is empty.
 function currentPage() {
   return window.location.hash.slice(1) || "workout";
@@ -289,41 +283,7 @@ export default function WorkoutPreview() {
   const heading = headings[page] || headings.workout;
   return (
     <div className="workout-preview tf-shell">
-      {/* SHARED NAVIGATION: links change the URL hash without reloading the website. */}
-      <aside className="tf-sidebar">
-        <a href="#workout" className="tf-brand">
-          <span>▲</span> altlift<b>.</b>
-        </a>
-        <p>YOUR TRAINING SPACE</p>
-        <nav aria-label="Training navigation">
-          {navigation.map(([id, label, icon]) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              className={page === id ? "active" : ""}
-              aria-current={page === id ? "page" : undefined}
-            >
-              <span aria-hidden="true">{icon}</span>
-              {label}
-            </a>
-          ))}
-        </nav>
-        <div className="tf-sidebar-note">
-          <strong>
-            A different lift.
-            <br />
-            The same momentum.
-          </strong>
-          <p>
-            Your plan can adapt.
-            <br />
-            Your goals stay the same.
-          </p>
-        </div>
-        <a className="tf-account" href="#login">
-          ← Account preview
-        </a>
-      </aside>
+      <TrainingSidebar activePage={page} />
       <div className="tf-main">
         <header className="wp-header">
           <span className="tf-breadcrumb">
