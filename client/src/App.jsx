@@ -1,6 +1,8 @@
 import AuthPage from "./components/auth/AuthPage.jsx";
 // import NavBar from "./components/NavBar.jsx";
 import ProfilePage from "./components/profile/ProfilePage.jsx";
+import SavedExercises from "./components/saved-exercises/SavedExercises.jsx";
+// import ExerciseCard from "./components/cards/ExerciseCard.jsx";
 import { useEffect, useState } from "react";
 
 const paths = {
@@ -148,5 +150,7 @@ export default function App() {
     return () => window.removeEventListener("hashchange", update);
   }, []);
   if (hash === "#profile") return <ProfilePage />;
+  if (hash === "#saved-exercises") return <SavedExercises />;
+  // if (hash === "#test") return <ExerciseCard />;
   return <AuthPage brand={<Logo />} />;
 }

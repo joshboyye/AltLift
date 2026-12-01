@@ -1,0 +1,127 @@
+.saved-exercise-field {
+  --color-forest: #1d241e;
+  --color-lime: #c7f575;
+  --color-canvas: #f7f8f4;
+  --color-leaf: #587642;
+  --color-mist: #edf3e5;
+  --color-border: #e3e8db;
+  --color-surface: #ffffff;
+  --color-muted: #6e776b;
+
+  min-height: 100vh;
+  background-color: var(--color-canvas);
+  color: var(--color-forest);
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 32px 40px;
+  box-sizing: border-box;
+}
+
+.saved-page-header {
+  max-width: 1120px;
+  margin-bottom: 24px;
+}
+
+.saved-title {
+  margin: 0;
+  font-size: 38px;
+  line-height: 46px;
+  font-weight: 600;
+  letter-spacing: -1.3px;
+  color: var(--color-forest);
+}
+
+.saved-subtitle {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.filter-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 1120px;
+}
+
+.search-box {
+  flex: 1;
+  max-width: 460px;
+}
+
+.search-box input {
+  width: 100%;
+  min-height: 44px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0 14px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--color-forest);
+  box-sizing: border-box;
+}
+
+.search-box input::placeholder {
+  color: var(--color-muted);
+}
+
+.search-box input:focus {
+  outline: none;
+  border-color: var(--color-leaf);
+}
+
+.muscle-dropdown select,
+.session-dropdown select {
+  min-width: 160px;
+  min-height: 44px;
+  appearance: none;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0 36px 0 14px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--color-forest);
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23587642' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  box-sizing: border-box;
+}
+
+.muscle-dropdown select:focus,
+.session-dropdown select:focus {
+  outline: none;
+  border-color: var(--color-leaf);
+}
+
+.session-dropdown-caption {
+  margin: 0 0 0 auto;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .saved-exercise-field {
+    padding: 20px;
+  }
+
+  .filter-field {
+    flex-wrap: wrap;
+  }
+
+  .search-box {
+    max-width: none;
+    width: 100%;
+  }
+
+  .session-dropdown-caption {
+    margin-left: 0;
+  }
+}
