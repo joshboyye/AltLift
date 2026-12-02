@@ -1,7 +1,7 @@
 import mongoose from "mongoose"
 import dotenv from "dotenv"
 import bcrypt from "bcryptjs"
-import User from "../models/User.js"
+import Users from "../models/Users.js"
 
 dotenv.config()
 
@@ -29,7 +29,7 @@ const seedUsers = async () => {
         console.log("Connected to MongoDB")
 
         for (const sampleUser of sampleUsers) {
-            const existingUser = await User.findOne({
+            const existingUser = await Users.findOne({
                 email: sampleUser.email
             })
 
@@ -45,7 +45,7 @@ const seedUsers = async () => {
                 12
             )
 
-            await User.create({
+            await Users.create({
                 username: sampleUser.username,
                 email: sampleUser.email,
                 password: hashedPassword
