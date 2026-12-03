@@ -1,4 +1,4 @@
-import Users from "../models/Users.js"
+import Users from "../models/User.js"
 import bcrypt from "bcryptjs"
 import jwt from "jsonwebtoken"
 

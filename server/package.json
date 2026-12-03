@@ -7,7 +7,8 @@
     "dev": "nodemon index.js",
     "start": "node index.js",
     "seed:exercises": "node seed/seedExercises.js",
-    "seed:users": "node seed/seedUsers.js"
+    "seed:users": "node seed/seedUsers.js",
+    "seed:profiles": "node seed/seedProfiles.js"
   },
   "keywords": [],
   "author": "",

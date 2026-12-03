@@ -1,10 +1,13 @@
 import express from "express";
-import {getProfile, upsertProfile} from "../controllers/profileController.js";
+import {getProfile, getAllProfiles, upsertProfile} from "../controllers/profileController.js";
 
 const router = express.Router();
 
 // GET /api/profile Fetch saved profile
 router.get("/", getProfile);
+
+// GEt /api/profile/all Fetch all saved profiles
+router.get("/all", getAllProfiles);
 
 //PUT /api/profile Create/Update Profile in MongoDB
 router.put("/", upsertProfile);
