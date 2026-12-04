@@ -23,7 +23,7 @@ export const registerUser = async (req, res) => {
         const existingUser = await Users.findOne({
             $or: [
                 {username: username.trim() },
-                {email: email.trim().toLowercase() }
+                {email: email.trim().toLowerCase() }
             ]
         })
 
@@ -38,7 +38,7 @@ export const registerUser = async (req, res) => {
         //create new user
         const newUser = await Users.create({
             username: username.trim(),
-            email: email.trim().toLowercase(),
+            email: email.trim().toLowerCase(),
             password: hashedPassword
         })
 
@@ -84,7 +84,7 @@ export const loginUser = async (req,res) => {
         const user = await Users.findOne({
             $or: [
                 { username: login.trim() },
-                { email: login.trim().toLowercase() }
+                { email: login.trim().toLowerCase() }
             ]
         })
 
