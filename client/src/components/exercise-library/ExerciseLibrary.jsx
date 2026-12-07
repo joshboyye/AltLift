@@ -1,0 +1,190 @@
+import { useEffect, useState } from "react";
+import "./ExerciseLibrary.css";
+import TrainingSidebar from "../training/TrainingSidebar.jsx";
+import ExerciseCard from "../cards/ExerciseCard.jsx";
+import { API_BASE_URL } from "../../api.js";
+
+//muscle list
+const MUSCLES = [
+  "All muscles",
+  "Chest",
+  "Lats",
+  "Upper back",
+  "Lower back",
+  "Biceps",
+  "Triceps",
+  "Forearms",
+  "Front delts",
+  "Side delts",
+  "Rear delts",
+  "Quads",
+  "Hamstrings",
+  "Glutes",
+  "Calves",
+  "Abs",
+  "Obliques",
+  "Adductors",
+  "Hip flexors",
+  "Traps",
+];
+
+export default function ExerciseLibrary() {
+  //filter and ui selection state
+  const [selectedMuscle, setSelectedMuscle] = useState("All muscles"); //select muscle
+  const [searchQuery, setSearchQuery] = useState(""); //search term
+  const [selectedSession, setSelectedSession] = useState(""); //select workout
+  //API data & req status state
+  const [exercises, setExercises] = useState([]); //exercise list from backend
+  const [isLoading, setIsLoading] = useState(true); //bool state for loading backend response
+  const [loadError, setLoadError] = useState(""); //if fetch fails, set loading error
+
+  //fetch exercise list from backend
+  useEffect(() => {
+    //abort network request if user leaves mid fetch
+    const controller = new AbortController();
+
+    async function loadExercises() {
+      try {
+        //req exercises from backend api endpoint
+        const response = await fetch(`${API_BASE_URL}/api/exercises`, {
+          signal: controller.signal,
+        });
+        const result = await response.json().catch(() => null);
+
+        if (!response.ok) {
+          throw new Error(
+            result?.message || `Failed to load exercises (${response.status}).`,
+          );
+        }
+        if (!Array.isArray(result?.data)) {
+          throw new Error("The exercise API returned an invalid response.");
+        }
+
+        setExercises(result.data);
+      } catch (error) {
+        if (controller.signal.aborted) return;
+        setLoadError(
+          error instanceof Error ? error.message : "Failed to load exercises.",
+        );
+      } finally {
+        if (!controller.signal.aborted) setIsLoading(false);
+      }
+    }
+
+    loadExercises();
+    return () => controller.abort();
+  }, []);
+  //filter by selected muscle group/search keyword
+  const searchTerm = searchQuery.trim().toLowerCase(); //trim whitespace, convert to lowercase
+  const filteredExercises = exercises.filter((exercise) => {
+    const primaryMuscles = Array.isArray(exercise.primaryMuscles)
+      ? exercise.primaryMuscles
+      : [];
+    const secondaryMuscles = Array.isArray(exercise.secondaryMuscles)
+      ? exercise.secondaryMuscles
+      : [];
+    const equipment = Array.isArray(exercise.equipment)
+      ? exercise.equipment
+      : [];
+
+    const selectedMuscleValue = selectedMuscle.toLowerCase();
+    const matchesMuscle =
+      selectedMuscle === "All muscles" ||
+      primaryMuscles.includes(selectedMuscleValue) ||
+      secondaryMuscles.includes(selectedMuscleValue);
+
+    const searchableText = [
+      exercise.name,
+      exercise.pattern,
+      exercise.description,
+      ...primaryMuscles,
+      ...secondaryMuscles,
+      ...equipment,
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+
+    return matchesMuscle && searchableText.includes(searchTerm);
+  });
+
+  return (
+    <div className="tf-shell">
+      <TrainingSidebar activePage="exercise-library" />
+      <main className="tf-main">
+        <div className="exercise-library-page">
+          <div className="exercise-library-header">
+            <h1 className="exercise-library-title">Exercise library</h1>
+            <p className="exercise-library-subtitle">
+              Browse available exercises and filter by muscle or search term.
+            </p>
+          </div>
+
+          <div className="filter-field">
+            <div className="search-box">
+              <input
+                id="search-exercises"
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search exercises.."
+              />
+            </div>
+
+            <div className="muscle-dropdown">
+              <select
+                id="filter-muscle"
+                value={selectedMuscle}
+                onChange={(e) => setSelectedMuscle(e.target.value)}
+              >
+                {MUSCLES.map((muscle) => (
+                  <option key={muscle} value={muscle}>
+                    {muscle}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <section className="exercise-catalog" aria-label="Exercise catalog">
+            {isLoading ? (
+              <p className="exercise-catalog-state" role="status">
+                Loading exercises...
+              </p>
+            ) : loadError ? (
+              <p className="exercise-catalog-state error" role="alert">
+                Could not load the exercise library: {loadError}
+              </p>
+            ) : filteredExercises.length > 0 ? (
+              <>
+                <p className="exercise-catalog-count">
+                  {filteredExercises.length}{" "}
+                  {filteredExercises.length === 1 ? "exercise" : "exercises"}
+                </p>
+                <div className="exercise-card-grid">
+                  {filteredExercises.map((exercise) => (
+                    <ExerciseCard
+                      key={exercise._id || exercise.identifier}
+                      exercise={exercise}
+                      onAddExercise={(exercise) =>
+                        console.log("Add clicked:", exercise)
+                      }
+                    />
+                  ))}
+                </div>
+              </>
+            ) : exercises.length === 0 ? (
+              <p className="exercise-catalog-state">
+                The exercise library is empty.
+              </p>
+            ) : (
+              <p className="exercise-catalog-state">
+                No exercises match those filters.
+              </p>
+            )}
+          </section>
+        </div>
+      </main>
+    </div>
+  );
+}

@@ -55,20 +55,13 @@ export default function ExerciseCard({
       </div>
 
       <div className="card-bottom">
-        <button
-          type="button"
-          className="view-button"
-          onClick={() => onViewExercise?.(exercise)}
-        >
-          View Exercise
-        </button>
         <span>
           <button
             type="button"
             className="add-button"
             onClick={() => onAddExercise?.(exercise)}
           >
-            Add+
+            Add +
           </button>
         </span>
       </div>

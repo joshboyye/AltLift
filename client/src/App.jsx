@@ -2,9 +2,9 @@
 import AuthPage from "./components/auth/AuthPage.jsx";
 import WorkoutPreview from "./components/training/WorkoutPreview.jsx";
 import ProfilePage from "./components/profile/ProfilePage.jsx";
-// import ExerciseLibrary from "./components/exercise-library/ExerciseLibrary.jsx";
+import ExerciseLibrary from "./components/exercise-library/ExerciseLibrary.jsx";
 import SavedExercises from "./components/saved-exercises/SavedExercises.jsx";
-// import ExerciseCard from "./components/cards/ExerciseCard.jsx";
+import ExerciseCard from "./components/cards/ExerciseCard.jsx";
 import { useEffect, useState } from "react";
 
 const paths = {
@@ -152,9 +152,9 @@ export default function App() {
     return () => window.removeEventListener("hashchange", update);
   }, []);
   if (hash === "#profile") return <ProfilePage />;
-  // if (hash === "#exercise-library") return <ExerciseLibrary />;
+  if (hash === "#exercise-library") return <ExerciseLibrary />;
   if (hash === "#saved-exercises") return <SavedExercises />;
-  // if (hash === "#test") return <ExerciseCard />;
+  if (hash === "#test") return <ExerciseCard />;
 
   if (["#workout", "#gym", "#movement", "#programs"].includes(hash)) {
     return <WorkoutPreview />;

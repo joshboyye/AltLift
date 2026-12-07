@@ -9,7 +9,7 @@ export default function SavedExercises() {
         <section className="saved-exercises-page">
           <h1>Saved exercises</h1>
           <p>Exercises you save from the Exercise Library will appear here.</p>
-          <a href="#exercise-library">Browse the Exercise Library</a>
+          {/* <a href="#exercise-library">Browse the Exercise Library</a> */}
           <p className="saved-exercises-note">
             Saving exercises to your account is not connected yet.
           </p>

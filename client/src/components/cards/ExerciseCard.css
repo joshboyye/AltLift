@@ -49,7 +49,7 @@
 .card-body > p:first-child {
   margin: 0 0 10px;
   color: #587642;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: capitalize;
 }
@@ -58,20 +58,21 @@
   margin: 0;
   color: #1d241e;
   font-size: 18px;
+  font-weight: bold;
 }
 
 .card-subtitle,
 .card-secondary {
   margin: 10px 0 0;
   color: #6e776b;
-  font-size: 12px;
+  font-size: 13px;
   text-transform: capitalize;
 }
 
 .card-description {
   margin: 12px 0 0;
   color: #41483d;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
