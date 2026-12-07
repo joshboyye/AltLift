@@ -4,12 +4,14 @@ import cors from 'cors'
 import dotenv from 'dotenv'
 import exerciseRoutes from './routes/exerciseRoutes.js'
 import profileRoutes from './routes/profileRoutes.js'
+import userRoutes from './routes/userRoutes.js'
 
 const app = express()
 app.use(cors())
 app.use(express.json())
 app.use('/api/exercises', exerciseRoutes)
-app.use("/api/profile", profileRoutes);
+app.use("/api/profiles", profileRoutes)
+app.use("/api/users", userRoutes)
 
 //For testing purposes
 dotenv.config()

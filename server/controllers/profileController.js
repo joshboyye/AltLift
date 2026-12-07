@@ -22,6 +22,19 @@ export const getProfile = async(req, res) => {
     }
 };
 
+//GET /api/profile/all
+export const getAllProfiles = async (req, res) => {
+  try {
+    const profiles = await Profile.find()
+      .populate("user", "username email")
+      .lean();
+
+    res.status(200).json(profiles);
+  } catch (error) {
+    res.status(500).json({ message: "Failed to retrieve profiles" });
+  }
+}
+
 export const upsertProfile = async (req, res)=>{
   try {
     const {

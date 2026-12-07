@@ -1,5 +1,6 @@
 import express from "express"
-import { registerUser, loginUser } from "../controllers/userControllers.js"
+import { registerUser, loginUser, getUsers } from "../controllers/userController.js"
+import protect from "../middleware/authMiddleware.js"
 
 const router = express.Router()
 
@@ -8,5 +9,11 @@ router.post("/register", registerUser)
 
 // POST /api/users/login - log in an existing user
 router.post("/login", loginUser)
+
+// GET /api/users - retrieve users (development/testing only)
+router.get("/dev", getUsers)
+
+// GET users through protected route
+router.get("/", protect, getUsers)
 
 export default router

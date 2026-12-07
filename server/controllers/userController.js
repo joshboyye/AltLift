@@ -1,5 +1,5 @@
-import User from "../models/User.js"
-import bcrypt from "bryptjs"
+import Users from "../models/User.js"
+import bcrypt from "bcryptjs"
 import jwt from "jsonwebtoken"
 
 // POST /api/users/register
@@ -20,10 +20,10 @@ export const registerUser = async (req, res) => {
             })
         }
 
-        const existingUser = await User.findOne({
+        const existingUser = await Users.findOne({
             $or: [
                 {username: username.trim() },
-                {email: email.trim().toLowercase() }
+                {email: email.trim().toLowerCase() }
             ]
         })
 
@@ -36,9 +36,9 @@ export const registerUser = async (req, res) => {
         const hashedPassword = await bcrypt.hash(password, 32)
 
         //create new user
-        const newUser = await User.create({
+        const newUser = await Users.create({
             username: username.trim(),
-            email: email.trim().toLowercase(),
+            email: email.trim().toLowerCase(),
             password: hashedPassword
         })
 
@@ -81,10 +81,10 @@ export const loginUser = async (req,res) => {
         }
 
         // Find user by username or email
-        const user = await User.findOne({
+        const user = await Users.findOne({
             $or: [
                 { username: login.trim() },
-                { email: login.trim().toLowercase() }
+                { email: login.trim().toLowerCase() }
             ]
         })
 
@@ -108,13 +108,13 @@ export const loginUser = async (req,res) => {
 
         // Generate JWT
         const token = jwt.sign(
-            { userId: user/_id },
+            { userId: user._id },
             process.env.JWT_SECRET,
             { expiresIn: "7d" }
         )
 
         // Successful login
-        res/status(200).json({
+        res.status(200).json({
             message: "Login successful.",
             token,
             user: {
@@ -130,4 +130,16 @@ export const loginUser = async (req,res) => {
             error: "Failed to log in."
         })
     }
+}
+
+export const getUsers = async (req, res) => {
+  try {
+    const users = await Users.find()
+      .select("-password")
+      .lean();
+
+    res.status(200).json(users);
+  } catch (error) {
+    res.status(500).json({ message: "Failed to retrieve users" });
+  }
 }
