@@ -1,5 +1,5 @@
 import { useState } from "react";
-import TrainingSidebar from "../training/TrainingSidebar.jsx";
+import TrainingSidebar from "../cards/TrainingSidebar.jsx";
 import { API_BASE_URL } from "../../api.js";
 import "./ProfilePage.css";
 

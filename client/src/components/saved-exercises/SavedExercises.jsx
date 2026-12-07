@@ -1,4 +1,4 @@
-import TrainingSidebar from "../training/TrainingSidebar.jsx";
+import TrainingSidebar from "../cards/TrainingSidebar.jsx";
 import "./SavedExercises.css";
 
 export default function SavedExercises() {

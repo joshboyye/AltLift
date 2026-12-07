@@ -16,9 +16,9 @@ import {
   createLocalWorkout,
   eligibleSwaps,
   blockedItems,
-} from "./trainingFeatures";
-import TrainingSidebar from "./TrainingSidebar.jsx";
-import { navigation } from "./trainingNavigation.js";
+} from "./trainingFeatures.js";
+import TrainingSidebar from "../cards/TrainingSidebar.jsx";
+import { navigation } from "../cards/trainingNavigation.js";
 import "./WorkoutPreview.css";
 import "./TrainingFeatures.css";
 
@@ -604,7 +604,7 @@ export default function WorkoutPreview() {
           )}
 
           {/* WORKOUT PAGE: build a sample plan, edit exercises, compare swaps, and start a session. */}
-          {page === "workout" && (
+          {(page === "workout" || page === "workout-preview") && (
             <>
               <section className="wp-hero">
                 <div>
@@ -670,7 +670,7 @@ export default function WorkoutPreview() {
                       A useful swap matches a movement pattern and your
                       available equipment.
                     </p>
-                    <a href="#programs">View saved programs →</a>
+                    <a href="#saved-programs">View saved programs →</a>
                   </div>
                 </aside>
                 <section className="tf-card">

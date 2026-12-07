@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "./ExerciseLibrary.css";
-import TrainingSidebar from "../training/TrainingSidebar.jsx";
+import TrainingSidebar from "../cards/TrainingSidebar.jsx";
 import ExerciseCard from "../cards/ExerciseCard.jsx";
 import { API_BASE_URL } from "../../api.js";
 

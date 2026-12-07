@@ -1,0 +1,6 @@
+@import "../training/WorkoutPreview.css";
+@import "../training/TrainingFeatures.css";
+
+.workout-page .wp-container {
+  max-width: 1300px;
+}

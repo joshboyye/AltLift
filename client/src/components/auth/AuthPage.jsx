@@ -321,7 +321,7 @@ export default function AuthPage({ brand }) {
             Frontend preview — sign-in and account creation aren’t connected
             yet.
           </p>
-          <p className="auth-switch"><a href="#workout">Explore the workout preview →</a></p>
+          <p className="auth-switch"><a href="#workout-preview">Explore the workout preview →</a></p>
         </div>
 
         <footer className="auth-content-footer">

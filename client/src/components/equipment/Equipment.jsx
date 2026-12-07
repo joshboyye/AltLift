@@ -1,0 +1,155 @@
+import { useState } from "react";
+import { defaultProfile, equipmentOptions } from "../training/workoutData.js";
+import {
+  initialTraining,
+} from "../training/trainingFeatures.js";
+import TrainingSidebar from "../cards/TrainingSidebar.jsx";
+import "./Equipment.css";
+
+export default function Equipment() {
+  const [training, setTraining] = useState(() =>
+    structuredClone(initialTraining),
+  );
+  const [available, setAvailable] = useState(training.profile.equipment);
+  const [search, setSearch] = useState("");
+  const [message, setMessage] = useState("");
+
+  function saveEquipment(event) {
+    event.preventDefault();
+    if (!available.length) {
+      setMessage(
+        "Select at least one equipment type, including bodyweight if you have no equipment.",
+      );
+      return;
+    }
+
+    const next = {
+      ...training,
+      gymName:
+        String(new FormData(event.currentTarget).get("gymName")).trim() ||
+        "My gym",
+      profile: { ...training.profile, equipment: available },
+    };
+    setTraining(next);
+    setMessage("Gym setup updated.");
+  }
+
+  const groups = [
+    ["Free weights", ["dumbbells", "barbell", "bench"]],
+    ["Machines & cables", ["cable", "machine"]],
+    ["Bodyweight & accessories", ["bodyweight"]],
+  ];
+
+  return (
+    <div className="workout-preview tf-shell">
+      <TrainingSidebar activePage="gym" />
+      <div className="tf-main">
+        <main className="wp-container">
+          <h1>Your gym. Your possibilities.</h1>
+          <p className="wp-intro">
+            Choose the equipment you have, then save your gym setup.
+          </p>
+          {message && (
+            <div className="tf-status" role="status">
+              {message}
+              <button
+                type="button"
+                aria-label="Dismiss message"
+                onClick={() => setMessage("")}
+              >
+                ×
+              </button>
+            </div>
+          )}
+          <form onSubmit={saveEquipment}>
+            <div className="tf-card">
+              <label className="tf-field">
+                <span>Gym name</span>
+                <input
+                  name="gymName"
+                  maxLength={60}
+                  defaultValue={training.gymName}
+                />
+              </label>
+              <div className="tf-presets">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setAvailable(equipmentOptions.map((item) => item.id))
+                  }
+                >
+                  Full gym
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAvailable(defaultProfile.equipment)}
+                >
+                  Home gym
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAvailable(["bodyweight"])}
+                >
+                  No equipment
+                </button>
+              </div>
+              <label className="tf-field">
+                <span>Search equipment</span>
+                <input
+                  value={search}
+                  onChange={(event) => setSearch(event.target.value)}
+                  placeholder="Search equipment…"
+                  type="search"
+                />
+              </label>
+            </div>
+            <div className="tf-equipment-grid">
+              {groups.map(([title, ids]) => (
+                <fieldset className="tf-card" key={title}>
+                  <legend>{title}</legend>
+                  {equipmentOptions
+                    .filter(
+                      (item) =>
+                        ids.includes(item.id) &&
+                        item.label.toLowerCase().includes(search.toLowerCase()),
+                    )
+                    .map((item) => (
+                      <label className="tf-checkbox" key={item.id}>
+                        <input
+                          type="checkbox"
+                          checked={available.includes(item.id)}
+                          onChange={() =>
+                            setAvailable((current) =>
+                              current.includes(item.id)
+                                ? current.filter((id) => id !== item.id)
+                                : [...current, item.id],
+                            )
+                          }
+                        />
+                        {item.label}
+                      </label>
+                    ))}
+                </fieldset>
+              ))}
+            </div>
+            {!equipmentOptions.some((item) =>
+              item.label.toLowerCase().includes(search.toLowerCase()),
+            ) && <p className="wp-note">No equipment matches this search.</p>}
+            <button className="wp-primary" type="submit">
+              Save gym setup <span>✓</span>
+            </button>
+            <div className="tf-callout">
+              <strong>Your movement preferences travel with your plan.</strong>
+              <p>
+                {training.flags.patterns.length
+                  ? training.flags.patterns.join(" · ")
+                  : "No movement restrictions selected."}
+              </p>
+              <a href="#movement">Edit movement preferences →</a>
+            </div>
+          </form>
+        </main>
+      </div>
+    </div>
+  );
+}
