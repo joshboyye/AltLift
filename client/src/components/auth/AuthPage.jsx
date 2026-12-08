@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_BASE_URL } from "../../api.js";
 import "./AuthPage.css";
 
 const iconPaths = {
@@ -70,7 +71,6 @@ function PasswordField({
   );
 }
 
-
 function getMode() {
   return window.location.hash === "#signup" ? "signup" : "login";
 }
@@ -78,6 +78,7 @@ function getMode() {
 export default function AuthPage({ brand }) {
   const [mode, setMode] = useState(getMode);
   const [notice, setNotice] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const signup = mode === "signup";
 
   useEffect(() => {
@@ -101,7 +102,7 @@ export default function AuthPage({ brand }) {
     setNotice("");
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
     const form = event.currentTarget;
 
@@ -109,19 +110,76 @@ export default function AuthPage({ brand }) {
       const password = form.elements.namedItem("password");
       const confirmation = form.elements.namedItem("confirm-password");
       if (password.value !== confirmation.value) {
+        //confirm new account passwords match
         confirmation.setCustomValidity("Your passwords do not match.");
         confirmation.reportValidity();
         return;
       }
     }
 
-    // Connect this handler to the server's authentication routes in the backend phase.
-    // Do not save or log passwords in this frontend preview.
-    setNotice(
-      signup
-        ? "Your form is ready. Account creation will be available once the backend is connected. No account has been created yet."
-        : "Your form is ready. Sign-in will be available once the backend is connected. You have not been signed in yet.",
-    );
+    setIsSubmitting(true);
+    setNotice("");
+
+    try {
+      const usernameLogin = form.elements.namedItem("username").value.trim();
+      //build req body
+      const payload = signup
+        ? {
+            username: usernameLogin,
+            email: form.elements.namedItem("email").value.trim(),
+            password: form.elements.namedItem("password").value,
+          }
+        : {
+            login: usernameLogin,
+            password: form.elements.namedItem("password").value,
+          };
+
+      //send values to the server's signup or login endpoint
+      const response = await fetch(
+        `${API_BASE_URL}/api/users/${signup ? "register" : "login"}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        },
+      );
+
+      //server returns an error message in JSON when sign in fails
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(
+          result.error ||
+            result.message ||
+            `Request failed (${response.status}).`,
+        );
+      }
+      if (!result.token) {
+        throw new Error("The server did not return an authentication token.");
+      }
+
+      //store the sign-in token for this tab, use "Remember me" for longer storage
+      const remember = form.elements.namedItem("remember")?.checked ?? false;
+      if (remember) {
+        localStorage.setItem("altlift_token", result.token);
+        sessionStorage.removeItem("altlift_token");
+      } else {
+        sessionStorage.setItem("altlift_token", result.token);
+        localStorage.removeItem("altlift_token");
+      }
+      //go to profile once signed in
+      window.location.hash = "profile";
+    } catch (error) {
+      //check request status
+      setNotice(
+        error instanceof TypeError
+          ? "Could not connect to AltLift API"
+          : error.message,
+      );
+    } finally {
+      //renable button
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -174,7 +232,7 @@ export default function AuthPage({ brand }) {
           <div className="auth-mobile-brand">{brand}</div>
           <span className="auth-preview-badge">
             <span />
-            Account preview
+            Account access
           </span>
         </header>
 
@@ -291,8 +349,16 @@ export default function AuthPage({ brand }) {
               </div>
             )}
 
-            <button type="submit" className="auth-submit">
-              {signup ? "Create account" : "Log in"}
+            <button
+              type="submit"
+              className="auth-submit"
+              disabled={isSubmitting}
+            >
+              {isSubmitting
+                ? "Please wait..."
+                : signup
+                  ? "Create account"
+                  : "Log in"}
               <AuthIcon name="arrow" size={20} />
             </button>
             {notice && (
@@ -317,11 +383,9 @@ export default function AuthPage({ brand }) {
                 : "Your saved workouts. Your equipment. Your next best move."}
             </p>
           </div>
-          <p className="auth-preview-note">
-            Frontend preview — sign-in and account creation aren’t connected
-            yet.
+          <p className="auth-switch">
+            <a href="#workout-preview">Explore the workout preview →</a>
           </p>
-          <p className="auth-switch"><a href="#workout-preview">Explore the workout preview →</a></p>
         </div>
 
         <footer className="auth-content-footer">
@@ -330,5 +394,4 @@ export default function AuthPage({ brand }) {
       </section>
     </main>
   );
-
 }
