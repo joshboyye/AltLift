@@ -2,6 +2,14 @@ import "./TrainingSidebar.css";
 import { navigation } from "./trainingNavigation.js";
 
 export default function TrainingSidebar({ activePage }) {
+  //Signout returns to login page
+  function handleSignOut() {
+    localStorage.removeItem("altlift_token");
+    sessionStorage.removeItem("altlift_token");
+    localStorage.removeItem("altlift_profile");
+    window.location.hash = "login";
+  }
+
   return (
     <aside className="tf-sidebar">
       <a href="#workout" className="tf-brand">
@@ -21,21 +29,10 @@ export default function TrainingSidebar({ activePage }) {
           </a>
         ))}
       </nav>
-      <div className="tf-sidebar-note">
-        <strong>
-          A different lift.
-          <br />
-          The same momentum.
-        </strong>
-        <p>
-          Your plan can adapt.
-          <br />
-          Your goals stay the same.
-        </p>
-      </div>
-      <a className="tf-account" href="#login">
-        ← Account preview
-      </a>
+
+      <button className="tf-account" type="button" onClick={handleSignOut}>
+        Sign out
+      </button>
     </aside>
   );
 }

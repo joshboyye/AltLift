@@ -65,7 +65,7 @@
   padding: 15px 13px;
   border-radius: 7px;
   color: #a9b69e;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -86,35 +86,28 @@
   font-weight: 600;
 }
 
-.tf-sidebar-note {
-  margin-top: auto;
-  padding: 22px 17px;
-  border: 1px solid #3b4633;
-  border-radius: 9px;
-  background: #2b3528;
-}
-
-.tf-sidebar-note > strong {
-  display: block;
-  color: #c4d9ab;
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: -0.4px;
-  line-height: 1.45;
-}
-
-.tf-sidebar-note p {
-  margin-top: 15px;
-  color: #95a387;
-  font-size: 10px;
-  line-height: 1.8;
-}
-
 .tf-account {
   display: block;
-  padding: 22px 12px 0;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 0;
+  background: transparent;
   color: #97a98a;
-  font-size: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tf-account:hover {
+  color: #edf3e5;
+}
+
+.tf-account:focus-visible {
+  outline: 2px solid #c7f575;
+  outline-offset: 3px;
 }
 
 .tf-main {
@@ -131,7 +124,7 @@
 
   .tf-sidebar nav > a {
     gap: 8px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .tf-brand {
@@ -165,9 +158,13 @@
   }
 
   .tf-sidebar > p,
-  .tf-sidebar-note,
-  .tf-account {
+  .tf-sidebar-note {
     display: none;
+  }
+
+  .tf-account {
+    margin-top: 8px;
+    padding: 10px 12px;
   }
 
   .tf-sidebar nav {
@@ -181,7 +178,7 @@
   .tf-sidebar nav > a {
     min-height: 44px;
     padding: 10px 12px;
-    font-size: 10px;
+    font-size: 12px;
     white-space: nowrap;
   }
 
