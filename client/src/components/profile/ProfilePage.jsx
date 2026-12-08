@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import TrainingSidebar from "../cards/TrainingSidebar.jsx";
-import { API_BASE_URL } from "../../api.js";
+import { API_BASE_URL, getAuthHeaders } from "../../api.js";
 import "./ProfilePage.css";
 
 const STORAGE_KEY = "altlift_profile";
@@ -24,6 +24,47 @@ export default function ProfilePage() {
       ? { ...DEFAULT_PROFILE, ...JSON.parse(saved) }
       : DEFAULT_PROFILE;
   });
+
+  const [loadError, setLoadError] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadProfile() {
+      try {
+        const response = await fetch(PROFILE_API_URL, {
+          headers: getAuthHeaders(),
+          signal: controller.signal,
+        });
+
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          throw new Error(
+            result.error || result.message || "Failed to load profile.",
+          );
+        }
+
+        const savedProfile = {
+          ...DEFAULT_PROFILE,
+          ...result,
+          weightKg: result.weightKg ?? "",
+          heightCm: result.heightCm ?? "",
+        };
+
+        setForm(savedProfile);
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedProfile));
+      } catch (error) {
+        if (controller.signal.aborted) return;
+        setLoadError(
+          error instanceof Error ? error.message : "Failed to load profile.",
+        );
+      }
+    }
+    loadProfile();
+    return () => controller.abort();
+  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -49,7 +90,10 @@ export default function ProfilePage() {
     try {
       const response = await fetch(PROFILE_API_URL, {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...getAuthHeaders(),
+        },
         body: JSON.stringify(cleanedForm),
       });
       const result = await response.json();
@@ -77,10 +121,13 @@ export default function ProfilePage() {
       <main className="tf-main">
         <form className="profile-page" onSubmit={handleSave}>
           <div className="profile-page-header">
-            <h1 className="profile-title">Your goals. Your starting point.</h1>
+            <h1 className="profile-title page-slogan">
+              Your goals. Your starting point.
+            </h1>
             <p className="profile-subtitle">
               Keep your profile and training preferences together.
             </p>
+            {loadError && <p role="alert">{loadError}</p>}
           </div>
 
           <div className="profile-content-grid">

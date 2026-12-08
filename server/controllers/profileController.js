@@ -14,7 +14,7 @@ const DEFAULT_PROFILE = {
 //GET /api/profile
 export const getProfile = async(req, res) => {
     try{
-        const profile = await Profile.findOne().lean();
+        const profile = await Profile.findOne({ user: req.user._id }).lean();
         res.status(200).json(profile || DEFAULT_PROFILE);
     }catch(err){
         console.error("Error fetching profile:", err);
@@ -25,9 +25,7 @@ export const getProfile = async(req, res) => {
 //GET /api/profile/all
 export const getAllProfiles = async (req, res) => {
   try {
-    const profiles = await Profile.find()
-      .populate("user", "username email")
-      .lean();
+    const profiles = await Profile.find({ user: req.user._id }).lean();
 
     res.status(200).json(profiles);
   } catch (error) {
@@ -82,8 +80,8 @@ export const upsertProfile = async (req, res)=>{
     };
 
     const updated = await Profile.findOneAndUpdate(
-      {},
-      { $set: cleanedProfile },
+      { user: req.user._id },
+      { $set: { ...cleanedProfile, user: req.user._id } },
       {
         new: true,
         upsert: true,
