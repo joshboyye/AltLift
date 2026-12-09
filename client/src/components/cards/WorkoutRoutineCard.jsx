@@ -1,0 +1,152 @@
+import { useId, useState } from "react";
+import SwapDialog from "./SwapDialog.jsx";
+
+export default function WorkoutRoutineCard({
+  routine,
+  items,
+  exercises = [],
+  onSetsChange,
+  onRepsChange,
+  onAddExercise,
+  onDeleteExercise,
+  onSwapExercise,
+  exerciseLoadError = "",
+}) {
+  const searchId = useId();
+  const [searchText, setSearchText] = useState("");
+  const [status, setStatus] = useState("");
+  const [swapItem, setSwapItem] = useState(null);
+  const searchTerm = searchText.trim().toLowerCase();
+  const matchingExercises = searchTerm
+    ? exercises.filter((exercise) =>
+        exercise.name?.toLowerCase().includes(searchTerm),
+      )
+    : [];
+
+  function addExercise(exercise) {
+    onAddExercise(exercise);
+    setSearchText("");
+  }
+
+  return (
+    <section className="tf-exercise-list" aria-label={`${routine} routine`}>
+      <div>
+        <label className="tf-field">
+          <span id={searchId}>Search exercises to add</span>
+          <input
+            type="search"
+            aria-labelledby={searchId}
+            value={searchText}
+            onChange={(event) => {
+              setSearchText(event.target.value);
+              setStatus("");
+            }}
+            placeholder="Type an exercise name.."
+            disabled={!exercises.length}
+          />
+        </label>
+        {matchingExercises.length > 0 && (
+          <ul className="tf-exercise-list" aria-label="Exercise search results">
+            {matchingExercises.map((exercise) => (
+              <li
+                className="tf-exercise"
+                key={exercise._id || exercise.identifier}
+              >
+                <span>{exercise.name}</span>
+                <button
+                  className="tf-outline"
+                  type="button"
+                  onClick={() => addExercise(exercise)}
+                >
+                  Add
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {searchTerm && !matchingExercises.length && !exerciseLoadError && (
+          <p className="wp-note">No exercises found.</p>
+        )}
+        {status && (
+          <p className="wp-note" role="status">
+            {status}
+          </p>
+        )}
+        {exerciseLoadError && (
+          <p className="tf-warning" role="alert">
+            Could not load exercises: {exerciseLoadError}
+          </p>
+        )}
+      </div>
+      {items.length ? (
+        <ul className="tf-exercise-list">
+          {items.map((item) => (
+            <li className="tf-exercise routine-exercise-card" key={item.id}>
+              <div className="tf-exercise-heading routine-exercise-heading">
+                <h3>
+                  {item.exercise.name || "Unnamed Exercise"} ·{" "}
+                  {item.exercise.equipment}
+                </h3>
+                <button
+                  className="tf-text-button routine-exercise-delete"
+                  type="button"
+                  onClick={() => onDeleteExercise(item.id)}
+                >
+                  Delete
+                </button>
+              </div>
+              <div className="tf-item-inputs">
+                <label>
+                  <span>Sets</span>
+                  <input
+                    type="number"
+                    min="1"
+                    value={item.sets}
+                    onChange={(event) =>
+                      onSetsChange(item.id, event.target.value)
+                    }
+                  />
+                </label>
+                <label>
+                  <span>Reps</span>
+                  <input
+                    type="number"
+                    min="1"
+                    value={item.reps}
+                    onChange={(event) =>
+                      onRepsChange(item.id, event.target.value)
+                    }
+                  />
+                </label>
+                <button
+                  className="wp-swap"
+                  type="button"
+                  onClick={() => setSwapItem(item)}
+                >
+                  Swap
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="wp-empty">No exercises added to this workout yet.</p>
+      )}
+      {swapItem && (
+        <SwapDialog
+          item={swapItem}
+          items={items}
+          exercises={exercises}
+          onClose={() => setSwapItem(null)}
+          onApply={(exercise) => {
+            onSwapExercise(swapItem.id, exercise);
+            setStatus(
+              `${swapItem.exercise.name} swapped for ${exercise.name}.`,
+            );
+            setSwapItem(null);
+          }}
+        />
+      )}
+    </section>
+  );
+}
