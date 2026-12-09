@@ -75,7 +75,8 @@ export default function SwapDialog({
         <small>REPLACING</small>
         <strong>{original.name}</strong>
         <span>
-          {item.sets} sets &times; {item.reps} &middot; {original.pattern}
+          {item.sets} sets &times; {item.reps} &middot;{" "}
+          {patternLabel(original.pattern)}
         </span>
       </div>
       {options.length ? (
