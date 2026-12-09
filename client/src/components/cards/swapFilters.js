@@ -56,3 +56,37 @@ export function isAvoided(exercise, avoidPatterns) {
   const avoided = avoidPatterns.map(normalizePattern);
   return avoided.includes(normalizePattern(exercise.pattern));
 }
+
+// Applies both filters to the same-pattern alternatives.
+// When nothing is left, reasons explains which of the user's preferences ruled them out.
+export function filterSwapOptions(candidates, original, preferences = {}) {
+  const equipment = preferences.equipment || [];
+  const avoidPatterns = preferences.avoidPatterns || [];
+  const pattern = patternLabel(original.pattern);
+
+  // Swaps keep the same pattern, so an avoided pattern rules out every option
+  if (isAvoided(original, avoidPatterns)) {
+    return {
+      options: [],
+      reasons: [
+        `${pattern} is on your list of movements to avoid, so every ${pattern} alternative is filtered out.`,
+      ],
+    };
+  }
+
+  const options = candidates.filter(
+    (exercise) =>
+      hasEquipmentFor(exercise, equipment) &&
+      !isAvoided(exercise, avoidPatterns),
+  );
+
+  const reasons = [];
+  if (!options.length && candidates.length) {
+    const needed = candidates.flatMap((exercise) => exercise.equipment || []);
+    reasons.push(
+      `Your equipment is ${listLabel(equipment, equipmentLabel)}, but the ${pattern} alternatives need ${listLabel(needed, equipmentLabel)}.`,
+    );
+  }
+
+  return { options, reasons };
+}
