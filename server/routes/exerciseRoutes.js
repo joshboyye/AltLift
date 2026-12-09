@@ -1,6 +1,7 @@
 
 import express from 'express'
 import Exercise from '../models/Exercise.js'
+import protect from '../middleware/authMiddleware.js'
 
 const router = express.Router()
 
@@ -10,8 +11,6 @@ router.get('/', async (req, res) => {
     const { pattern, primaryMuscle, secondaryMuscle, equipment, search } = req.query
 
     const filter = {}
-
-    console.log('Query:', req.query) //debugging
 
     if (pattern) {
       filter.pattern = pattern
@@ -35,8 +34,6 @@ router.get('/', async (req, res) => {
         $options: 'i'
       }
     }
-
-    console.log('Filter:', JSON.stringify(filter, null, 2)) //debugging
 
     const exercises = await Exercise.find(filter).sort({ name: 1 })
 
@@ -77,7 +74,7 @@ router.get('/:identifier', async (req, res) => {
 })
 
 // POST /api/exercises - Admin or user creates a new or custom exercise
-router.post('/', async (req, res) => {
+router.post('/', protect, async (req, res) => {
     try {
         const exercise = await Exercise.create(req.body)
 
@@ -89,7 +86,7 @@ router.post('/', async (req, res) => {
     } catch (error) {
         if (error.code === 11000) {  //MongoDB duplicate-key error code
             return res.status(409).json({  //HTTP conflict error status code
-                messgae: 'An exercise with that name or identifier already exists'
+                message: 'An exercise with that name or identifier already exists'
             })
         }
 
@@ -108,7 +105,7 @@ router.post('/', async (req, res) => {
 })
 
 // PATCH /api/exercises/:identifier - Updating an existing exercise
-router.patch('/:identifier', async (req, res) => {
+router.patch('/:identifier', protect, async (req, res) => {
     try {
         const exercise = await Exercise.findOneAndUpdate(
             { identifier: req.params.identifier },
@@ -152,7 +149,7 @@ router.patch('/:identifier', async (req, res) => {
 })
 
 // DELETE /api/exercises/:identifier - Delete an exercise
-router.delete('/:identifier', async (req, res) => {
+router.delete('/:identifier', protect, async (req, res) => {
   try {
     const exercise = await Exercise.findOneAndDelete({
       identifier: req.params.identifier
