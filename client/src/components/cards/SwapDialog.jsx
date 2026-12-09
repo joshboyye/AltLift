@@ -130,23 +130,27 @@ export default function SwapDialog({
           <p>No other exercises with the same movement pattern are available.</p>
         </div>
       )}
-      <p className="wp-note">
-        Sets and reps carry over. Choose a suitable load for the new movement.
-        Alternatives are not exact equivalents.
-      </p>
-      <button
-        type="button"
-        className="wp-primary"
-        disabled={!selection}
-        onClick={() => {
-          const selectedExercise = options.find(
-            (exercise) => exerciseKey(exercise) === selection,
-          );
-          if (selectedExercise) onApply(selectedExercise);
-        }}
-      >
-        Save swap to workout <span>&harr;</span>
-      </button>
+      {options.length > 0 && (
+        <>
+          <p className="wp-note">
+            Sets and reps carry over. Choose a suitable load for the new movement.
+            Alternatives are not exact equivalents.
+          </p>
+          <button
+            type="button"
+            className="wp-primary"
+            disabled={!selection}
+            onClick={() => {
+              const selectedExercise = options.find(
+                (exercise) => exerciseKey(exercise) === selection,
+              );
+              if (selectedExercise) onApply(selectedExercise);
+            }}
+          >
+            Save swap to workout <span>&harr;</span>
+          </button>
+        </>
+      )}
     </dialog>
   );
 }
