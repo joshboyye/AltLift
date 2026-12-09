@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { filterSwapOptions } from "./swapFilters.js";
+import { readPreferences } from "./preferenceStorage.js";
 
 function exerciseKey(exercise) {
   return exercise?.identifier || exercise?._id || exercise?.name || "";
@@ -10,10 +12,14 @@ export default function SwapDialog({
   exercises,
   onClose,
   onApply,
+  // { equipment, avoidPatterns }. Defaults to what the user saved on the
+  // equipment and movement preferences pages.
+  preferences,
 }) {
   const dialog = useRef(null);
   const original = item.exercise;
-  const options = exercises.filter(
+  const [savedPreferences] = useState(readPreferences);
+  const candidates = exercises.filter(
     (exercise) =>
       exercise.pattern === original.pattern &&
       exerciseKey(exercise) !== exerciseKey(original) &&
@@ -22,6 +28,11 @@ export default function SwapDialog({
           routineItem.id !== item.id &&
           exerciseKey(routineItem.exercise) === exerciseKey(exercise),
       ),
+  );
+  const { options } = filterSwapOptions(
+    candidates,
+    original,
+    preferences || savedPreferences,
   );
   const [selection, setSelection] = useState(exerciseKey(options[0]));
 
