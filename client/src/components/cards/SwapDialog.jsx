@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { filterSwapOptions } from "./swapFilters.js";
+import {
+  equipmentLabel,
+  filterSwapOptions,
+  patternLabel,
+} from "./swapFilters.js";
 import { readPreferences } from "./preferenceStorage.js";
 
 function exerciseKey(exercise) {
@@ -29,10 +33,11 @@ export default function SwapDialog({
           exerciseKey(routineItem.exercise) === exerciseKey(exercise),
       ),
   );
-  const { options } = filterSwapOptions(
+  const activePreferences = preferences || savedPreferences;
+  const { options, reasons } = filterSwapOptions(
     candidates,
     original,
-    preferences || savedPreferences,
+    activePreferences,
   );
   const [selection, setSelection] = useState(exerciseKey(options[0]));
 
@@ -97,6 +102,28 @@ export default function SwapDialog({
             </label>
           ))}
         </fieldset>
+      ) : reasons.length ? (
+        <div className="wp-empty" role="status">
+          <h3>This exercise does not work with your preferences.</h3>
+          {reasons.map((reason) => (
+            <p key={reason}>{reason}</p>
+          ))}
+          <p>
+            <strong>Your equipment:</strong>{" "}
+            {activePreferences.equipment?.length
+              ? activePreferences.equipment.map(equipmentLabel).join(", ")
+              : "None saved"}
+            <br />
+            <strong>Movements you avoid:</strong>{" "}
+            {activePreferences.avoidPatterns?.length
+              ? activePreferences.avoidPatterns.map(patternLabel).join(", ")
+              : "None"}
+          </p>
+          <p>
+            <a href="#gym">Update equipment</a> ·{" "}
+            <a href="#movement">Update movement preferences</a>
+          </p>
+        </div>
       ) : (
         <div className="wp-empty">
           <h3>No matching alternatives yet.</h3>
