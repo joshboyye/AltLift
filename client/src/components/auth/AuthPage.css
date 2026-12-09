@@ -354,13 +354,11 @@
 .auth-input-wrap:focus-within {
   border-color: #88a26c;
   box-shadow: 0 0 0 3px #a4bf7c19;
-}
-/* draw the focus outline around the whole field instead of just the input */
-.auth-input-wrap:has(> input:focus-visible) {
+  /* draw the focus outline around the whole field instead of just the input */
   outline: 2px solid #769a51;
   outline-offset: 4px;
 }
-.auth-input-wrap > input:focus-visible {
+.auth-input-wrap :focus-visible {
   outline: none;
 }
 .auth-input-wrap > input {
