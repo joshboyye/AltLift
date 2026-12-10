@@ -105,11 +105,9 @@
   font-size: 11px;
 }
 .tf-main .wp-container {
-  padding: 35px 36px;
-}
-.tf-main .wp-container h1 {
-  font-size: 32px;
-  letter-spacing: -1px;
+  max-width: none;
+  margin: 0;
+  padding: 35px 40px;
 }
 .tf-demo-note {
   color: #91a083;
@@ -163,6 +161,83 @@
   padding: 12px 14px;
   font: inherit;
   font-size: 13px;
+}
+.routine-header {
+  display: flex;
+  align-items: end;
+  justify-content: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #dce4d2;
+}
+.routine-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+.routine-dropdown label {
+  color: #34482b;
+  font-weight: 600;
+}
+.routine-dropdown select {
+  min-width: 150px;
+  height: 46px;
+  border: 1px solid #dce4d2;
+  border-radius: 6px;
+  background: #fbfdf7;
+  color: #34482b;
+  padding: 8px 12px;
+}
+.routine-details {
+  margin-top: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.routine-details h2 {
+  margin: 0;
+  color: #34482b;
+  font-size: 20px;
+}
+.routine-details-heading,
+.routine-details-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.routine-details-actions a.tf-text-button {
+  text-decoration: underline;
+}
+.routine-details-heading {
+  justify-content: space-between;
+}
+.routine-title-form .wp-primary {
+  width: auto;
+  margin-top: 0;
+}
+.routine-title-form {
+  display: flex;
+  align-items: end;
+  flex: 1;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+.routine-title-form .tf-field {
+  flex: 1;
+  min-width: 160px;
+  margin: 0;
+}
+.routine-title-form .wp-primary {
+  min-height: 46px;
+  white-space: nowrap;
+}
+.routine-form-error {
+  flex-basis: 100%;
+  margin: 0;
 }
 .tf-field textarea {
   min-height: 110px;
@@ -379,10 +454,28 @@
   flex-direction: column;
   gap: 14px;
 }
+ul.tf-exercise-list,
+ol.tf-exercise-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 .tf-exercise {
   border: 1px solid #e3eadd;
   border-radius: 8px;
   padding: 19px;
+}
+.routine-exercise-card {
+  position: relative;
+}
+.routine-exercise-heading h3 {
+  padding-right: 56px;
+}
+.routine-exercise-delete {
+  position: absolute;
+  top: 19px;
+  right: 19px;
+  padding: 0;
 }
 .tf-exercise.conflict {
   border-color: #d4ba84;
@@ -876,4 +969,12 @@
   .tf-pill {
     font-size: 7px;
   }
+}
+.tf-main .wp-container h1.page-slogan {
+  margin: 0 0 8px;
+  color: #1d241e;
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: -1.3px;
+  line-height: 46px;
 }
