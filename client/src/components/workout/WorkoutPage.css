@@ -2,5 +2,10 @@
 @import "../training/TrainingFeatures.css";
 
 .workout-page .wp-container {
-  max-width: 1300px;
+  max-width: none;
+  margin: 0;
+}
+
+.workout-page .tf-workout-layout {
+  grid-template-columns: minmax(0, 1fr);
 }
