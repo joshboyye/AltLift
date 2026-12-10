@@ -1,4 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import {
+  equipmentLabel,
+  filterSwapOptions,
+  patternLabel,
+} from "./swapFilters.js";
+import { readPreferences } from "./preferenceStorage.js";
 
 function exerciseKey(exercise) {
   return exercise?.identifier || exercise?._id || exercise?.name || "";
@@ -10,10 +16,14 @@ export default function SwapDialog({
   exercises,
   onClose,
   onApply,
+  // { equipment, avoidPatterns }. Defaults to what the user saved on the
+  // equipment and movement preferences pages.
+  preferences,
 }) {
   const dialog = useRef(null);
   const original = item.exercise;
-  const options = exercises.filter(
+  const [savedPreferences] = useState(readPreferences);
+  const candidates = exercises.filter(
     (exercise) =>
       exercise.pattern === original.pattern &&
       exerciseKey(exercise) !== exerciseKey(original) &&
@@ -22,6 +32,12 @@ export default function SwapDialog({
           routineItem.id !== item.id &&
           exerciseKey(routineItem.exercise) === exerciseKey(exercise),
       ),
+  );
+  const activePreferences = preferences || savedPreferences;
+  const { options, reasons } = filterSwapOptions(
+    candidates,
+    original,
+    activePreferences,
   );
   const [selection, setSelection] = useState(exerciseKey(options[0]));
 
@@ -59,7 +75,8 @@ export default function SwapDialog({
         <small>REPLACING</small>
         <strong>{original.name}</strong>
         <span>
-          {item.sets} sets &times; {item.reps} &middot; {original.pattern}
+          {item.sets} sets &times; {item.reps} &middot;{" "}
+          {patternLabel(original.pattern)}
         </span>
       </div>
       {options.length ? (
@@ -86,29 +103,55 @@ export default function SwapDialog({
             </label>
           ))}
         </fieldset>
+      ) : reasons.length ? (
+        <div className="wp-empty" role="status">
+          <h3>This exercise does not work with your preferences.</h3>
+          {reasons.map((reason) => (
+            <p key={reason}>{reason}</p>
+          ))}
+          <p>
+            <strong>Your equipment:</strong>{" "}
+            {activePreferences.equipment?.length
+              ? activePreferences.equipment.map(equipmentLabel).join(", ")
+              : "None saved"}
+            <br />
+            <strong>Movements you avoid:</strong>{" "}
+            {activePreferences.avoidPatterns?.length
+              ? activePreferences.avoidPatterns.map(patternLabel).join(", ")
+              : "None"}
+          </p>
+          <p>
+            <a href="#gym">Update equipment</a> ·{" "}
+            <a href="#movement">Update movement preferences</a>
+          </p>
+        </div>
       ) : (
         <div className="wp-empty">
           <h3>No matching alternatives yet.</h3>
           <p>No other exercises with the same movement pattern are available.</p>
         </div>
       )}
-      <p className="wp-note">
-        Sets and reps carry over. Choose a suitable load for the new movement.
-        Alternatives are not exact equivalents.
-      </p>
-      <button
-        type="button"
-        className="wp-primary"
-        disabled={!selection}
-        onClick={() => {
-          const selectedExercise = options.find(
-            (exercise) => exerciseKey(exercise) === selection,
-          );
-          if (selectedExercise) onApply(selectedExercise);
-        }}
-      >
-        Save swap to workout <span>&harr;</span>
-      </button>
+      {options.length > 0 && (
+        <>
+          <p className="wp-note">
+            Sets and reps carry over. Choose a suitable load for the new movement.
+            Alternatives are not exact equivalents.
+          </p>
+          <button
+            type="button"
+            className="wp-primary"
+            disabled={!selection}
+            onClick={() => {
+              const selectedExercise = options.find(
+                (exercise) => exerciseKey(exercise) === selection,
+              );
+              if (selectedExercise) onApply(selectedExercise);
+            }}
+          >
+            Save swap to workout <span>&harr;</span>
+          </button>
+        </>
+      )}
     </dialog>
   );
 }

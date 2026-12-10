@@ -1,16 +1,20 @@
 import { useState } from "react";
 import { defaultProfile, equipmentOptions } from "../training/workoutData.js";
 import {
-  initialTraining,
-} from "../training/trainingFeatures.js";
+  readPreferences,
+  savePreferences,
+} from "../cards/preferenceStorage.js";
+import { patternLabel } from "../cards/swapFilters.js";
 import TrainingSidebar from "../cards/TrainingSidebar.jsx";
 import "./Equipment.css";
 
 export default function Equipment() {
-  const [training, setTraining] = useState(() =>
-    structuredClone(initialTraining),
+  const [saved] = useState(readPreferences);
+  const [gymName, setGymName] = useState(saved.gymName);
+  // New users have nothing saved yet, so start them on the home gym setup
+  const [available, setAvailable] = useState(
+    saved.equipment.length ? saved.equipment : defaultProfile.equipment,
   );
-  const [available, setAvailable] = useState(training.profile.equipment);
   const [search, setSearch] = useState("");
   const [message, setMessage] = useState("");
 
@@ -23,15 +27,12 @@ export default function Equipment() {
       return;
     }
 
-    const next = {
-      ...training,
-      gymName:
-        String(new FormData(event.currentTarget).get("gymName")).trim() ||
-        "My gym",
-      profile: { ...training.profile, equipment: available },
-    };
-    setTraining(next);
-    setMessage("Gym setup updated.");
+    const next = savePreferences({
+      gymName: gymName.trim() || "My gym",
+      equipment: available,
+    });
+    setGymName(next.gymName);
+    setMessage("Gym setup saved. Swaps will only show exercises you can do.");
   }
 
   const groups = [
@@ -68,7 +69,8 @@ export default function Equipment() {
                 <input
                   name="gymName"
                   maxLength={60}
-                  defaultValue={training.gymName}
+                  value={gymName}
+                  onChange={(event) => setGymName(event.target.value)}
                 />
               </label>
               <div className="tf-presets">
@@ -141,8 +143,8 @@ export default function Equipment() {
             <div className="tf-callout">
               <strong>Your movement preferences travel with your plan.</strong>
               <p>
-                {training.flags.patterns.length
-                  ? training.flags.patterns.join(" · ")
+                {saved.avoidPatterns.length
+                  ? saved.avoidPatterns.map(patternLabel).join(" · ")
                   : "No movement restrictions selected."}
               </p>
               <a href="#movement">Edit movement preferences →</a>

@@ -1,33 +1,27 @@
 import { useState } from "react";
+import { movementOptions } from "../training/trainingFeatures.js";
 import {
-  initialTraining,
-  movementOptions,
-} from "../training/trainingFeatures.js";
+  readPreferences,
+  savePreferences,
+} from "../cards/preferenceStorage.js";
 import TrainingSidebar from "../cards/TrainingSidebar.jsx";
 import "./Movement.css";
 
 export default function Movement() {
-  const [training, setTraining] = useState(() =>
-    structuredClone(initialTraining),
-  );
-  const [patterns, setPatterns] = useState(training.flags.patterns);
+  const [saved] = useState(readPreferences);
+  const [patterns, setPatterns] = useState(saved.avoidPatterns);
   const [message, setMessage] = useState("");
 
-  function savePreferences(event) {
+  function handleSave(event) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const next = {
-      ...training,
-      flags: {
-        name: String(data.get("name")),
-        notes: String(data.get("notes")),
-        patterns,
-      },
-    };
-
-    setTraining(next);
+    savePreferences({
+      movementPrefName: String(data.get("name")).trim(),
+      movementNotes: String(data.get("notes")).trim(),
+      avoidPatterns: patterns,
+    });
     setMessage(
-      "Movement preferences updated. Existing workouts are checked against these preferences.",
+      "Movement preferences saved. Swaps will skip the movements you selected.",
     );
   }
 
@@ -53,13 +47,13 @@ export default function Movement() {
               </button>
             </div>
           )}
-          <form className="tf-card tf-form" onSubmit={savePreferences}>
+          <form className="tf-card tf-form" onSubmit={handleSave}>
             <h2>Movement &amp; mobility preferences</h2>
             <label className="tf-field">
               <span>Preference name (optional)</span>
               <input
                 name="name"
-                defaultValue={training.flags.name}
+                defaultValue={saved.movementPrefName}
                 maxLength={80}
                 placeholder="e.g. Avoid overhead movements"
               />
@@ -87,7 +81,7 @@ export default function Movement() {
               <span>Your notes (optional)</span>
               <textarea
                 name="notes"
-                defaultValue={training.flags.notes}
+                defaultValue={saved.movementNotes}
                 maxLength={600}
                 placeholder="Anything you want to remember about your training?"
               />
