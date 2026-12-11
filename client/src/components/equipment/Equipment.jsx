@@ -1,15 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { defaultProfile, equipmentOptions } from "../training/workoutData.js";
 import {
   readPreferences,
   savePreferences,
+  syncPreferences,
 } from "../cards/preferenceStorage.js";
 import { patternLabel } from "../cards/swapFilters.js";
 import TrainingSidebar from "../cards/TrainingSidebar.jsx";
 import "./Equipment.css";
 
 export default function Equipment() {
-  const [saved] = useState(readPreferences);
+  const [saved, setSaved] = useState(readPreferences);
   const [gymName, setGymName] = useState(saved.gymName);
   // New users have nothing saved yet, so start them on the home gym setup
   const [available, setAvailable] = useState(
@@ -17,6 +18,19 @@ export default function Equipment() {
   );
   const [search, setSearch] = useState("");
   const [message, setMessage] = useState("");
+
+  // Load what's saved on the user's account
+  useEffect(() => {
+    let active = true;
+    syncPreferences().then((latest) => {
+      if (!active) return;
+      setSaved(latest);
+      if (latest.equipment.length) setAvailable(latest.equipment);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   async function saveEquipment(event) {
     event.preventDefault();

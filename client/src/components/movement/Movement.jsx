@@ -1,22 +1,38 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { movementOptions } from "../training/trainingFeatures.js";
 import {
   readPreferences,
   savePreferences,
+  syncPreferences,
 } from "../cards/preferenceStorage.js";
 import { normalizePattern } from "../cards/swapFilters.js";
 import TrainingSidebar from "../cards/TrainingSidebar.jsx";
 import "./Movement.css";
 
+// Saved patterns use the exercise names ("Hinge"), the checkboxes use "Hip hinge"
+function checkedOptions(avoidPatterns) {
+  return movementOptions.filter((option) =>
+    avoidPatterns.includes(normalizePattern(option)),
+  );
+}
+
 export default function Movement() {
   const [saved] = useState(readPreferences);
-  // Saved patterns use the exercise names ("Hinge"), the checkboxes use "Hip hinge"
   const [patterns, setPatterns] = useState(() =>
-    movementOptions.filter((option) =>
-      saved.avoidPatterns.includes(normalizePattern(option)),
-    ),
+    checkedOptions(saved.avoidPatterns),
   );
   const [message, setMessage] = useState("");
+
+  // Load what's saved on the user's account
+  useEffect(() => {
+    let active = true;
+    syncPreferences().then((latest) => {
+      if (active) setPatterns(checkedOptions(latest.avoidPatterns));
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   async function handleSave(event) {
     event.preventDefault();
