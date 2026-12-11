@@ -54,9 +54,12 @@ export default function Equipment() {
   }
 
   const groups = [
-    ["Free weights", ["dumbbells", "barbell", "bench"]],
+    ["Free weights", ["dumbbells", "barbell", "bench", "ez bar", "kettlebell"]],
     ["Machines & cables", ["cable", "machine"]],
-    ["Bodyweight & accessories", ["bodyweight"]],
+    [
+      "Bodyweight & accessories",
+      ["bodyweight", "pull up bar", "ab wheel", "resistance band"],
+    ],
   ];
 
   return (
