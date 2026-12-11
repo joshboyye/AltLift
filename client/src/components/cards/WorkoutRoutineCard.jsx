@@ -3,6 +3,15 @@ import SwapDialog from "./SwapDialog.jsx";
 import { readPreferences } from "./preferenceStorage.js";
 import { preferenceConflicts } from "./swapFilters.js";
 
+function PreferenceLinks() {
+  return (
+    <span>
+      <a href="#gym">Update equipment</a> ·{" "}
+      <a href="#movement">Update movement preferences</a>
+    </span>
+  );
+}
+
 export default function WorkoutRoutineCard({
   routine,
   items,
@@ -80,6 +89,7 @@ export default function WorkoutRoutineCard({
                       {conflicts.map((conflict) => (
                         <span key={conflict}>{conflict}</span>
                       ))}
+                      <PreferenceLinks />
                     </div>
                   )}
                 </li>
@@ -102,11 +112,14 @@ export default function WorkoutRoutineCard({
         )}
       </div>
       {conflictCount > 0 && (
-        <p className="tf-warning" role="status">
-          {conflictCount === 1
-            ? "1 exercise in this workout does not work with your preferences."
-            : `${conflictCount} exercises in this workout do not work with your preferences.`}
-        </p>
+        <div className="tf-warning routine-conflict-note" role="status">
+          <strong>
+            {conflictCount === 1
+              ? "1 exercise in this workout does not work with your preferences."
+              : `${conflictCount} exercises in this workout do not work with your preferences.`}
+          </strong>
+          <PreferenceLinks />
+        </div>
       )}
       {items.length ? (
         <ul className="tf-exercise-list">
