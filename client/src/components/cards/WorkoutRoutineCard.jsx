@@ -99,54 +99,71 @@ export default function WorkoutRoutineCard({
       </div>
       {items.length ? (
         <ul className="tf-exercise-list">
-          {items.map((item) => (
-            <li className="tf-exercise routine-exercise-card" key={item.id}>
-              <div className="tf-exercise-heading routine-exercise-heading">
-                <h3>
-                  {item.exercise.name || "Unnamed Exercise"} ·{" "}
-                  {item.exercise.equipment}
-                </h3>
-                <button
-                  className="tf-text-button routine-exercise-delete"
-                  type="button"
-                  onClick={() => onDeleteExercise(item.id)}
-                >
-                  Delete
-                </button>
-              </div>
-              <div className="tf-item-inputs">
-                <label>
-                  <span>Sets</span>
-                  <input
-                    type="number"
-                    min="1"
-                    value={item.sets}
-                    onChange={(event) =>
-                      onSetsChange(item.id, event.target.value)
-                    }
-                  />
-                </label>
-                <label>
-                  <span>Reps</span>
-                  <input
-                    type="number"
-                    min="1"
-                    value={item.reps}
-                    onChange={(event) =>
-                      onRepsChange(item.id, event.target.value)
-                    }
-                  />
-                </label>
-                <button
-                  className="wp-swap"
-                  type="button"
-                  onClick={() => setSwapItem(item)}
-                >
-                  Swap
-                </button>
-              </div>
-            </li>
-          ))}
+          {items.map((item) => {
+            const conflicts = preferenceConflicts(item.exercise, preferences);
+            return (
+              <li
+                className={`tf-exercise routine-exercise-card${conflicts.length ? " conflict" : ""}`}
+                key={item.id}
+              >
+                <div className="tf-exercise-heading routine-exercise-heading">
+                  <h3>
+                    {item.exercise.name || "Unnamed Exercise"} ·{" "}
+                    {item.exercise.equipment}
+                  </h3>
+                  <button
+                    className="tf-text-button routine-exercise-delete"
+                    type="button"
+                    onClick={() => onDeleteExercise(item.id)}
+                  >
+                    Delete
+                  </button>
+                </div>
+                {conflicts.length > 0 && (
+                  <div className="tf-warning routine-conflict-note" role="note">
+                    <strong>
+                      This exercise does not work with your preferences.
+                    </strong>
+                    {conflicts.map((conflict) => (
+                      <span key={conflict}>{conflict}</span>
+                    ))}
+                    <span>Swap it for an alternative that fits.</span>
+                  </div>
+                )}
+                <div className="tf-item-inputs">
+                  <label>
+                    <span>Sets</span>
+                    <input
+                      type="number"
+                      min="1"
+                      value={item.sets}
+                      onChange={(event) =>
+                        onSetsChange(item.id, event.target.value)
+                      }
+                    />
+                  </label>
+                  <label>
+                    <span>Reps</span>
+                    <input
+                      type="number"
+                      min="1"
+                      value={item.reps}
+                      onChange={(event) =>
+                        onRepsChange(item.id, event.target.value)
+                      }
+                    />
+                  </label>
+                  <button
+                    className="wp-swap"
+                    type="button"
+                    onClick={() => setSwapItem(item)}
+                  >
+                    Swap
+                  </button>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       ) : (
         <p className="wp-empty">No exercises added to this workout yet.</p>
