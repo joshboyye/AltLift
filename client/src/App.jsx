@@ -9,7 +9,11 @@ import ProfilePage from "./components/profile/ProfilePage.jsx";
 import ExerciseLibrary from "./components/exercise-library/ExerciseLibrary.jsx";
 import SavedExercises from "./components/saved-exercises/SavedExercises.jsx";
 import ExerciseCard from "./components/cards/ExerciseCard.jsx";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
+import {
+  readPreferences,
+  syncPreferences,
+} from "./components/cards/preferenceStorage.js";
 
 const paths = {
   dumbbell: "M6 9v6M18 9v6M3 10v4M21 10v4M6 12h12",
@@ -150,11 +154,27 @@ function ExerciseArt({ kind = "bench", large = false }) {
 
 export default function App() {
   const [hash, setHash] = useState(window.location.hash);
+  const [preferencesVersion, setPreferencesVersion] = useState(0);
   useEffect(() => {
     const update = () => setHash(window.location.hash);
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
   }, []);
+  // Keep the browser copy of the user's equipment/movement preferences up to date.
+  // If the account has different preferences, reload the page so filters use them.
+  useEffect(() => {
+    const before = JSON.stringify(readPreferences());
+    syncPreferences().then((latest) => {
+      if (JSON.stringify(latest) !== before) {
+        setPreferencesVersion((version) => version + 1);
+      }
+    });
+  }, [hash]);
+  const page = renderPage(hash);
+  return <Fragment key={preferencesVersion}>{page}</Fragment>;
+}
+
+function renderPage(hash) {
   if (hash === "#profile") return <ProfilePage />;
   if (hash === "#exercise-library") return <ExerciseLibrary />;
   if (hash === "#saved-exercises") return <SavedExercises />;
