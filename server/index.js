@@ -5,6 +5,7 @@ import dotenv from "dotenv";
 import exerciseRoutes from "./routes/exerciseRoutes.js";
 import profileRoutes from "./routes/profileRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
+import preferenceRoutes from "./routes/preferenceRoutes.js";
 
 const app = express();
 app.use(cors());
@@ -12,6 +13,7 @@ app.use(express.json());
 app.use("/api/exercises", exerciseRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/preferences", preferenceRoutes)
 
 //For testing purposes
 dotenv.config();
