@@ -18,17 +18,23 @@ export default function Movement() {
   );
   const [message, setMessage] = useState("");
 
-  function handleSave(event) {
+  async function handleSave(event) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    savePreferences({
-      movementPrefName: String(data.get("name")).trim(),
-      movementNotes: String(data.get("notes")).trim(),
-      avoidPatterns: patterns,
-    });
-    setMessage(
-      "Movement preferences saved. Swaps will skip the movements you selected.",
-    );
+    try {
+      await savePreferences({
+        movementPrefName: String(data.get("name")).trim(),
+        movementNotes: String(data.get("notes")).trim(),
+        avoidPatterns: patterns,
+      });
+      setMessage(
+        "Movement preferences saved. Swaps will skip the movements you selected.",
+      );
+    } catch (error) {
+      setMessage(
+        `Saved on this device, but not to your account: ${error.message}`,
+      );
+    }
   }
 
   return (

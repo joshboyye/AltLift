@@ -1,6 +1,6 @@
-// Saves the user's equipment and movement preferences in the browser for now.
-// When the preferences backend is up, these two functions can call the API instead
-// and nothing else has to change.
+// Equipment and movements to avoid are saved to the user's account through /api/preferences.
+// A copy is kept in the browser so every page can read it right away, and so it still
+// works when nobody is logged in. Gym name and movement notes only live in the browser.
 import { API_BASE_URL, getAuthHeaders } from "../../api.js";
 import { normalizePattern } from "./swapFilters.js";
 
@@ -64,10 +64,27 @@ export async function syncPreferences() {
   }
 }
 
-// Saves only the fields passed in, e.g. { equipment } or { avoidPatterns }
-export function savePreferences(updates) {
-  const next = { ...readPreferences(), ...updates };
-  next.avoidPatterns = cleanPatterns(next.avoidPatterns);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+// Saves only the fields passed in, e.g. { equipment } or { avoidPatterns }.
+// Logged in, equipment and avoided movements are also saved to the account.
+// Throws if the backend rejects the save, so the page can show the error.
+export async function savePreferences(updates) {
+  const next = writeCache(updates);
+  const headers = getAuthHeaders();
+  if (!headers.Authorization) return next;
+
+  const response = await fetch(PREFERENCES_URL, {
+    method: "PUT",
+    headers: { ...headers, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      equipment: next.equipment,
+      avoidPatterns: next.avoidPatterns,
+    }),
+  });
+  if (!response.ok) {
+    const result = await response.json().catch(() => null);
+    throw new Error(
+      result?.error || result?.message || "Could not save your preferences.",
+    );
+  }
   return next;
 }

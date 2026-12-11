@@ -18,7 +18,7 @@ export default function Equipment() {
   const [search, setSearch] = useState("");
   const [message, setMessage] = useState("");
 
-  function saveEquipment(event) {
+  async function saveEquipment(event) {
     event.preventDefault();
     if (!available.length) {
       setMessage(
@@ -27,12 +27,16 @@ export default function Equipment() {
       return;
     }
 
-    const next = savePreferences({
-      gymName: gymName.trim() || "My gym",
-      equipment: available,
-    });
-    setGymName(next.gymName);
-    setMessage("Gym setup saved. Swaps will only show exercises you can do.");
+    const name = gymName.trim() || "My gym";
+    setGymName(name);
+    try {
+      await savePreferences({ gymName: name, equipment: available });
+      setMessage("Gym setup saved. Swaps will only show exercises you can do.");
+    } catch (error) {
+      setMessage(
+        `Saved on this device, but not to your account: ${error.message}`,
+      );
+    }
   }
 
   const groups = [
