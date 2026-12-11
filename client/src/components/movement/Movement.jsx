@@ -1,28 +1,56 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { movementOptions } from "../training/trainingFeatures.js";
 import {
   readPreferences,
   savePreferences,
+  syncPreferences,
 } from "../cards/preferenceStorage.js";
+import { normalizePattern } from "../cards/swapFilters.js";
 import TrainingSidebar from "../cards/TrainingSidebar.jsx";
 import "./Movement.css";
 
+// Saved patterns use the exercise names ("Hinge"), the checkboxes use "Hip hinge"
+function checkedOptions(avoidPatterns) {
+  return movementOptions.filter((option) =>
+    avoidPatterns.includes(normalizePattern(option)),
+  );
+}
+
 export default function Movement() {
   const [saved] = useState(readPreferences);
-  const [patterns, setPatterns] = useState(saved.avoidPatterns);
+  const [patterns, setPatterns] = useState(() =>
+    checkedOptions(saved.avoidPatterns),
+  );
   const [message, setMessage] = useState("");
 
-  function handleSave(event) {
+  // Load what's saved on the user's account
+  useEffect(() => {
+    let active = true;
+    syncPreferences().then((latest) => {
+      if (active) setPatterns(checkedOptions(latest.avoidPatterns));
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  async function handleSave(event) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    savePreferences({
-      movementPrefName: String(data.get("name")).trim(),
-      movementNotes: String(data.get("notes")).trim(),
-      avoidPatterns: patterns,
-    });
-    setMessage(
-      "Movement preferences saved. Swaps will skip the movements you selected.",
-    );
+    try {
+      await savePreferences({
+        movementPrefName: String(data.get("name")).trim(),
+        movementNotes: String(data.get("notes")).trim(),
+        avoidPatterns: patterns,
+      });
+      setMessage(
+        "Movement preferences saved. Swaps will skip the movements you selected.",
+      );
+    } catch (error) {
+      setMessage(
+        `Saved on this device, but not to your account: ${error.message}`,
+      );
+    }
   }
 
   return (
