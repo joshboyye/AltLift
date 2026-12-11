@@ -1,5 +1,7 @@
 import { useId, useState } from "react";
 import SwapDialog from "./SwapDialog.jsx";
+import { readPreferences } from "./preferenceStorage.js";
+import { preferenceConflicts } from "./swapFilters.js";
 
 export default function WorkoutRoutineCard({
   routine,
@@ -16,6 +18,7 @@ export default function WorkoutRoutineCard({
   const [searchText, setSearchText] = useState("");
   const [status, setStatus] = useState("");
   const [swapItem, setSwapItem] = useState(null);
+  const [preferences] = useState(readPreferences);
   const searchTerm = searchText.trim().toLowerCase();
   const matchingExercises = searchTerm
     ? exercises.filter((exercise) =>
@@ -47,21 +50,36 @@ export default function WorkoutRoutineCard({
         </label>
         {matchingExercises.length > 0 && (
           <ul className="tf-exercise-list" aria-label="Exercise search results">
-            {matchingExercises.map((exercise) => (
-              <li
-                className="tf-exercise"
-                key={exercise._id || exercise.identifier}
-              >
-                <span>{exercise.name}</span>
-                <button
-                  className="tf-outline"
-                  type="button"
-                  onClick={() => addExercise(exercise)}
+            {matchingExercises.map((exercise) => {
+              const conflicts = preferenceConflicts(exercise, preferences);
+              const blocked = conflicts.length > 0;
+              return (
+                <li
+                  className={`tf-exercise${blocked ? " conflict" : ""}`}
+                  key={exercise._id || exercise.identifier}
                 >
-                  Add
-                </button>
-              </li>
-            ))}
+                  <span>{exercise.name}</span>
+                  <button
+                    className="tf-outline"
+                    type="button"
+                    onClick={() => addExercise(exercise)}
+                    disabled={blocked}
+                  >
+                    {blocked ? "Not available" : "Add"}
+                  </button>
+                  {blocked && (
+                    <div className="routine-conflict-note">
+                      <strong>
+                        This exercise does not work with your preferences.
+                      </strong>
+                      {conflicts.map((conflict) => (
+                        <span key={conflict}>{conflict}</span>
+                      ))}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         )}
         {searchTerm && !matchingExercises.length && !exerciseLoadError && (
