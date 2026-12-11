@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import "./ExerciseLibrary.css";
 import TrainingSidebar from "../cards/TrainingSidebar.jsx";
 import ExerciseCard from "../cards/ExerciseCard.jsx";
+import { readPreferences } from "../cards/preferenceStorage.js";
+import { preferenceConflicts } from "../cards/swapFilters.js";
 import { API_BASE_URL } from "../../api.js";
 
 //muscle list
@@ -37,6 +39,7 @@ export default function ExerciseLibrary() {
   const [exercises, setExercises] = useState([]); //exercise list from backend
   const [isLoading, setIsLoading] = useState(true); //bool state for loading backend response
   const [loadError, setLoadError] = useState(""); //if fetch fails, set loading error
+  const [preferences] = useState(readPreferences); //saved equipment + movements to avoid
 
   //fetch exercise list from backend
   useEffect(() => {
@@ -166,6 +169,7 @@ export default function ExerciseLibrary() {
                     <ExerciseCard
                       key={exercise._id || exercise.identifier}
                       exercise={exercise}
+                      conflicts={preferenceConflicts(exercise, preferences)}
                       onAddExercise={(exercise) =>
                         console.log("Add clicked:", exercise)
                       }
