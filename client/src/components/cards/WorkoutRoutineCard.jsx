@@ -27,6 +27,7 @@ export default function WorkoutRoutineCard({
     : [];
 
   function addExercise(exercise) {
+    if (preferenceConflicts(exercise, preferences).length) return;
     onAddExercise(exercise);
     setSearchText("");
   }
