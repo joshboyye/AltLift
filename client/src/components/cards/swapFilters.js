@@ -90,3 +90,28 @@ export function filterSwapOptions(candidates, original, preferences = {}) {
 
   return { options, reasons };
 }
+
+// Explains why a single exercise doesn't fit the user's saved preferences.
+// Returns an empty list when the exercise is fine.
+export function preferenceConflicts(exercise, preferences = {}) {
+  const equipment = preferences.equipment || [];
+  const avoidPatterns = preferences.avoidPatterns || [];
+  const conflicts = [];
+
+  if (isAvoided(exercise, avoidPatterns)) {
+    conflicts.push(
+      `${patternLabel(exercise.pattern)} is on your list of movements to avoid.`,
+    );
+  }
+
+  if (!hasEquipmentFor(exercise, equipment)) {
+    const missing = (exercise.equipment || []).filter(
+      (item) => !equipment.includes(item),
+    );
+    conflicts.push(
+      `Needs ${listLabel(missing, equipmentLabel)}, but your equipment is ${listLabel(equipment, equipmentLabel)}.`,
+    );
+  }
+
+  return conflicts;
+}
