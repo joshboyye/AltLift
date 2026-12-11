@@ -103,6 +103,30 @@
   background: #1d241e;
 }
 
+.add-button:disabled {
+  cursor: not-allowed;
+  color: #8f9a88;
+  background: #eceee7;
+}
+
+.card-conflict {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #eadcbb;
+  border-radius: 6px;
+  background: #faf3e3;
+  color: #8a7141;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.card-conflict strong {
+  font-weight: 600;
+}
+
 .view-button:focus-visible,
 .add-button:focus-visible,
 .favorite-button:focus-visible {
