@@ -4,12 +4,18 @@ import {
   readPreferences,
   savePreferences,
 } from "../cards/preferenceStorage.js";
+import { normalizePattern } from "../cards/swapFilters.js";
 import TrainingSidebar from "../cards/TrainingSidebar.jsx";
 import "./Movement.css";
 
 export default function Movement() {
   const [saved] = useState(readPreferences);
-  const [patterns, setPatterns] = useState(saved.avoidPatterns);
+  // Saved patterns use the exercise names ("Hinge"), the checkboxes use "Hip hinge"
+  const [patterns, setPatterns] = useState(() =>
+    movementOptions.filter((option) =>
+      saved.avoidPatterns.includes(normalizePattern(option)),
+    ),
+  );
   const [message, setMessage] = useState("");
 
   function handleSave(event) {
