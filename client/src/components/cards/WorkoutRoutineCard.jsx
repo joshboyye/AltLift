@@ -26,6 +26,10 @@ export default function WorkoutRoutineCard({
       )
     : [];
 
+  const conflictCount = items.filter(
+    (item) => preferenceConflicts(item.exercise, preferences).length,
+  ).length;
+
   function addExercise(exercise) {
     if (preferenceConflicts(exercise, preferences).length) return;
     onAddExercise(exercise);
@@ -97,6 +101,13 @@ export default function WorkoutRoutineCard({
           </p>
         )}
       </div>
+      {conflictCount > 0 && (
+        <p className="tf-warning" role="status">
+          {conflictCount === 1
+            ? "1 exercise in this workout does not work with your preferences."
+            : `${conflictCount} exercises in this workout do not work with your preferences.`}
+        </p>
+      )}
       {items.length ? (
         <ul className="tf-exercise-list">
           {items.map((item) => {
