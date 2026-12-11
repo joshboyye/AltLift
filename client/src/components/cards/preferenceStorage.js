@@ -1,9 +1,11 @@
 // Saves the user's equipment and movement preferences in the browser for now.
 // When the preferences backend is up, these two functions can call the API instead
 // and nothing else has to change.
+import { API_BASE_URL, getAuthHeaders } from "../../api.js";
 import { normalizePattern } from "./swapFilters.js";
 
 const STORAGE_KEY = "altlift_preferences";
+const PREFERENCES_URL = `${API_BASE_URL}/api/preferences`;
 
 export const DEFAULT_PREFERENCES = {
   gymName: "My gym",
@@ -33,6 +35,32 @@ export function readPreferences() {
     };
   } catch {
     return { ...DEFAULT_PREFERENCES };
+  }
+}
+
+function writeCache(updates) {
+  const next = { ...readPreferences(), ...updates };
+  next.avoidPatterns = cleanPatterns(next.avoidPatterns);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  return next;
+}
+
+// Pulls the logged-in user's preferences from the backend into the browser copy.
+// Logged out or offline, it just returns what the browser already has.
+export async function syncPreferences() {
+  const headers = getAuthHeaders();
+  if (!headers.Authorization) return readPreferences();
+
+  try {
+    const response = await fetch(PREFERENCES_URL, { headers });
+    if (!response.ok) return readPreferences();
+    const result = await response.json();
+    return writeCache({
+      equipment: listOf(result?.equipment),
+      avoidPatterns: listOf(result?.avoidPatterns),
+    });
+  } catch {
+    return readPreferences();
   }
 }
 
