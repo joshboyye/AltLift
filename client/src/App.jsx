@@ -8,6 +8,7 @@ import SavedPrograms from "./components/saved-programs/SavedPrograms.jsx";
 import ExerciseLibrary from "./components/exercise-library/ExerciseLibrary.jsx";
 import SavedExercises from "./components/saved-exercises/SavedExercises.jsx";
 import ExerciseCard from "./components/cards/ExerciseCard.jsx";
+import SavedRoutineCard from "./components/cards/SavedRoutineCard.jsx";
 import { Fragment, useEffect, useState } from "react";
 import {
   readPreferences,
@@ -185,6 +186,7 @@ function renderPage(hash) {
   if (hash === "#saved-programs" || hash === "#programs") {
     return <SavedPrograms />;
   }
+  if (hash === "#save-card") return <SavedRoutineCard />;
   if (hash === "#workout-preview") return <WorkoutPreview />;
   return <AuthPage brand={<Logo />} />;
 }
