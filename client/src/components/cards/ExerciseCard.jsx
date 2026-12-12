@@ -8,6 +8,7 @@ export default function ExerciseCard({
   onAddExercise,
   isAddDisabled = false,
 }) {
+  const blocked = conflicts.length > 0;
   const {
     _id,
     identifier,
@@ -55,6 +56,15 @@ export default function ExerciseCard({
         )}
       </div>
 
+      {blocked && (
+        <div className="card-conflict" role="note">
+          <strong>This exercise does not work with your preferences.</strong>
+          {conflicts.map((conflict) => (
+            <span key={conflict}>{conflict}</span>
+          ))}
+        </div>
+      )}
+
       <div className="card-bottom">
         <span>
           <button
@@ -62,8 +72,9 @@ export default function ExerciseCard({
             className="add-button"
             disabled={isAddDisabled}
             onClick={() => onAddExercise?.(exercise)}
+            disabled={blocked}
           >
-            Add +
+            {blocked ? "Not available" : "Add +"}
           </button>
         </span>
       </div>

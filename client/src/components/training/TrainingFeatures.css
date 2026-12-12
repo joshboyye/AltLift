@@ -480,6 +480,29 @@ ol.tf-exercise-list {
 .tf-exercise.conflict {
   border-color: #d4ba84;
 }
+.routine-conflict-note {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #8a7141;
+}
+.routine-conflict-note strong {
+  font-weight: 600;
+}
+.routine-conflict-note a {
+  color: #617d48;
+}
+.tf-outline:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  background: #f4f4ef;
+}
+.tf-outline:disabled:hover {
+  background: #f4f4ef;
+}
 .tf-exercise-heading {
   display: flex;
   align-items: flex-start;
