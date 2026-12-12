@@ -27,14 +27,16 @@ export default function ExerciseCard({
       <div className="card-top">
         <button
           type="button"
-          className="favorite-button"
+          className={`favorite-button${isFavorite ? " is-favorite" : ""}`}
           onClick={() => onToggleFavorite?.(exercise)}
           aria-pressed={isFavorite}
           aria-label={`${isFavorite ? "Remove" : "Add"} ${name} ${
             isFavorite ? "from" : "to"
           } favorites`}
         >
-          {isFavorite ? "❤️" : "🤍"}
+          <svg className="favorite-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" />
+          </svg>
         </button>
         {illustration && (
           <img src={illustration} className="card-img-top" alt={name} />
