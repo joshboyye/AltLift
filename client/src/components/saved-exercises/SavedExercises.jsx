@@ -39,9 +39,7 @@ export default function SavedExercises() {
     try {
       await setExerciseSaved(exercise, false);
       setSavedExercises((current) =>
-        current.filter(
-          (saved) => exerciseKey(saved) !== exerciseKey(exercise),
-        ),
+        current.filter((saved) => exerciseKey(saved) !== exerciseKey(exercise)),
       );
     } catch (error) {
       setRemoveError(error.message);
@@ -68,17 +66,30 @@ export default function SavedExercises() {
             <p className="exercise-catalog-state error" role="alert">
               Could not load your saved exercises: {loadError}
             </p>
-          ) : (
-            <div className="exercise-card-grid">
-              {savedExercises.map((exercise) => (
-                <ExerciseCard
-                  key={exerciseKey(exercise)}
-                  exercise={exercise}
-                  isFavorite
-                  onToggleFavorite={removeSaved}
-                />
-              ))}
+          ) : savedExercises.length === 0 ? (
+            <div className="saved-exercises-empty">
+              <p>You haven't saved any exercises yet.</p>
+              <a href="#exercise-library">Browse the Exercise Library</a>
             </div>
+          ) : (
+            <>
+              <p className="exercise-catalog-count">
+                {savedExercises.length}{" "}
+                {savedExercises.length === 1
+                  ? "saved exercise"
+                  : "saved exercises"}
+              </p>
+              <div className="exercise-card-grid">
+                {savedExercises.map((exercise) => (
+                  <ExerciseCard
+                    key={exerciseKey(exercise)}
+                    exercise={exercise}
+                    isFavorite
+                    onToggleFavorite={removeSaved}
+                  />
+                ))}
+              </div>
+            </>
           )}
         </section>
       </main>
