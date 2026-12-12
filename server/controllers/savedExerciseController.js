@@ -50,3 +50,29 @@ export const saveExercise = async (req, res) => {
         })
     }
 }
+
+// DELETE /api/saved-exercises/:exerciseId - unsave an exercise
+export const removeSavedExercise = async (req, res) => {
+    try {
+        const { exerciseId } = req.params
+
+        if (!mongoose.isValidObjectId(exerciseId)) {
+            return res.status(400).json({ message: "Invalid exercise id" })
+        }
+
+        const user = await User.findByIdAndUpdate(
+            req.user._id,
+            { $pull: { savedExercises: exerciseId } },
+            { returnDocument: "after" }
+        ).lean()
+
+        res.status(200).json({
+            message: "Exercise removed from saved",
+            savedExercises: user.savedExercises
+        })
+    } catch (error) {
+        res.status(500).json({
+            message: "Failed to remove saved exercise"
+        })
+    }
+}

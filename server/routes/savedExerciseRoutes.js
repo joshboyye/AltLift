@@ -1,5 +1,9 @@
 import express from "express"
-import { getSavedExercises, saveExercise } from "../controllers/savedExerciseController.js"
+import {
+    getSavedExercises,
+    saveExercise,
+    removeSavedExercise
+} from "../controllers/savedExerciseController.js"
 import protect from "../middleware/authMiddleware.js"
 
 const router = express.Router()
@@ -9,5 +13,8 @@ router.get("/", protect, getSavedExercises)
 
 // POST /api/saved-exercises/:exerciseId - save an exercise
 router.post("/:exerciseId", protect, saveExercise)
+
+// DELETE /api/saved-exercises/:exerciseId - unsave an exercise
+router.delete("/:exerciseId", protect, removeSavedExercise)
 
 export default router
