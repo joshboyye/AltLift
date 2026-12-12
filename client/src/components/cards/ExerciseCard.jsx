@@ -59,7 +59,7 @@ export default function ExerciseCard({
 
       {blocked && (
         <div className="card-conflict" role="note">
-          <strong>This exercise does not work with your preferences.</strong>
+          This exercise does not work with your preferences.
           {conflicts.map((conflict) => (
             <span key={conflict}>{conflict}</span>
           ))}

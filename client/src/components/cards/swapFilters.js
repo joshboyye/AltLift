@@ -68,9 +68,7 @@ export function filterSwapOptions(candidates, original, preferences = {}) {
   if (isAvoided(original, avoidPatterns)) {
     return {
       options: [],
-      reasons: [
-        `${pattern} is on your list of movements to avoid, so every ${pattern} alternative is filtered out.`,
-      ],
+      reasons: [`$Avoiding: {pattern}`],
     };
   }
 
@@ -100,7 +98,7 @@ export function preferenceConflicts(exercise, preferences = {}) {
 
   if (isAvoided(exercise, avoidPatterns)) {
     conflicts.push(
-      `${patternLabel(exercise.pattern)} is on your list of movements to avoid.`,
+      ` ${patternLabel(exercise.pattern)} is on your list of movements to avoid.`,
     );
   }
 
@@ -108,9 +106,7 @@ export function preferenceConflicts(exercise, preferences = {}) {
     const missing = (exercise.equipment || []).filter(
       (item) => !equipment.includes(item),
     );
-    conflicts.push(
-      `Needs ${listLabel(missing, equipmentLabel)}, but your equipment is ${listLabel(equipment, equipmentLabel)}.`,
-    );
+    conflicts.push(` \n\nMissing: ${listLabel(missing, equipmentLabel)}`);
   }
 
   return conflicts;
