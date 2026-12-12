@@ -105,11 +105,9 @@
   font-size: 11px;
 }
 .tf-main .wp-container {
-  padding: 35px 36px;
-}
-.tf-main .wp-container h1 {
-  font-size: 32px;
-  letter-spacing: -1px;
+  max-width: none;
+  margin: 0;
+  padding: 35px 40px;
 }
 .tf-demo-note {
   color: #91a083;
@@ -876,4 +874,12 @@
   .tf-pill {
     font-size: 7px;
   }
+}
+.tf-main .wp-container h1.page-slogan {
+  margin: 0 0 8px;
+  color: #1d241e;
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: -1.3px;
+  line-height: 46px;
 }

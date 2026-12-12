@@ -5,6 +5,11 @@ export const equipmentOptions = [
   { id: 'cable', label: 'Cables' },
   { id: 'machine', label: 'Machines' },
   { id: 'bodyweight', label: 'Bodyweight' },
+  { id: 'ez bar', label: 'EZ bar' },
+  { id: 'kettlebell', label: 'Kettlebell' },
+  { id: 'pull up bar', label: 'Pull-up bar' },
+  { id: 'ab wheel', label: 'Ab wheel' },
+  { id: 'resistance band', label: 'Resistance band' },
 ]
 
 export const goals = [

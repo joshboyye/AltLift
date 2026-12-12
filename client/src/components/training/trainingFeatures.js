@@ -15,6 +15,10 @@ export const movementOptions = [
   "Hip hinge",
   "Horizontal push",
   "Horizontal pull",
+  "Vertical pull",
+  "Carry",
+  "Core",
+  "Isolation",
 ];
 export const initialTraining = {
   profile: {

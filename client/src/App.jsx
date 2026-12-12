@@ -1,11 +1,10 @@
-// App entry component: connects the account preview to the workout preview using # routes.
 import AuthPage from "./components/auth/AuthPage.jsx";
 import WorkoutPreview from "./components/training/WorkoutPreview.jsx";
 import WorkoutPage from "./components/workout/WorkoutPage.jsx";
 import Equipment from "./components/equipment/Equipment.jsx";
 import Movement from "./components/movement/Movement.jsx";
-import SavedPrograms from "./components/saved-programs/SavedPrograms.jsx";
 import ProfilePage from "./components/profile/ProfilePage.jsx";
+import SavedPrograms from "./components/saved-programs/SavedPrograms.jsx";
 import ExerciseLibrary from "./components/exercise-library/ExerciseLibrary.jsx";
 import SavedExercises from "./components/saved-exercises/SavedExercises.jsx";
 import ExerciseCard from "./components/cards/ExerciseCard.jsx";
@@ -179,7 +178,8 @@ function renderPage(hash) {
   if (hash === "#exercise-library") return <ExerciseLibrary />;
   if (hash === "#saved-exercises") return <SavedExercises />;
   if (hash === "#test") return <ExerciseCard />;
-  if (hash === "#workout") return <WorkoutPage />;
+  if (hash === "#workout" || hash === "#workout-routine")
+    return <WorkoutPage />;
   if (hash === "#gym") return <Equipment />;
   if (hash === "#movement") return <Movement />;
   if (hash === "#saved-programs" || hash === "#programs") {
