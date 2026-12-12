@@ -12,10 +12,8 @@ import "../workout/WorkoutPage.css";
 export default function Equipment() {
   const [saved, setSaved] = useState(readPreferences);
   const [gymName, setGymName] = useState(saved.gymName);
-  // New users have nothing saved yet, so start them on the home gym setup
-  const [available, setAvailable] = useState(
-    saved.equipment.length ? saved.equipment : defaultProfile.equipment,
-  );
+  // Only tick what's actually saved, so the page matches what swaps use
+  const [available, setAvailable] = useState(saved.equipment);
   const [search, setSearch] = useState("");
   const [message, setMessage] = useState("");
 
@@ -44,9 +42,10 @@ export default function Equipment() {
     const name = gymName.trim() || "My gym";
     setGymName(name);
     try {
-      await savePreferences({ gymName: name, equipment: available });
+      setSaved(await savePreferences({ gymName: name, equipment: available }));
       setMessage("Gym setup saved. Swaps will only show exercises you can do.");
     } catch (error) {
+      setSaved(readPreferences());
       setMessage(
         `Saved on this device, but not to your account: ${error.message}`,
       );
@@ -54,9 +53,12 @@ export default function Equipment() {
   }
 
   const groups = [
-    ["Free weights", ["dumbbells", "barbell", "bench"]],
+    ["Free weights", ["dumbbells", "barbell", "bench", "ez bar", "kettlebell"]],
     ["Machines & cables", ["cable", "machine"]],
-    ["Bodyweight & accessories", ["bodyweight"]],
+    [
+      "Bodyweight & accessories",
+      ["bodyweight", "pull up bar", "ab wheel", "resistance band"],
+    ],
   ];
 
   return (
@@ -79,6 +81,12 @@ export default function Equipment() {
                 ×
               </button>
             </div>
+          )}
+          {!saved.equipment.length && (
+            <p className="tf-warning" role="note">
+              You haven't saved your gym yet, so swaps show every exercise.
+              Pick a preset or your equipment below and save.
+            </p>
           )}
           <form onSubmit={saveEquipment}>
             <div className="tf-card">
