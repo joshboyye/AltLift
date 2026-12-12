@@ -31,7 +31,65 @@
   border: 1px solid #e3e8db;
   border-radius: 50%;
   background: #f7f8f4;
+  color: #9aa092;
   cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.favorite-button:hover {
+  border-color: #f3c6c7;
+  background: #fff5f5;
+  color: #e5484d;
+  transform: scale(1.06);
+}
+
+.favorite-button:active {
+  transform: scale(0.9);
+}
+
+.favorite-button.is-favorite {
+  border-color: #f3c6c7;
+  background: #fff1f1;
+  color: #e5484d;
+}
+
+.favorite-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transition: fill 0.15s ease;
+}
+
+.favorite-button.is-favorite .favorite-icon {
+  fill: currentColor;
+}
+
+.favorite-button.is-popping .favorite-icon {
+  animation: heart-pop 0.3s ease-out;
+}
+
+@keyframes heart-pop {
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .favorite-button,
+  .favorite-icon {
+    transition: none;
+  }
+
+  .favorite-button.is-popping .favorite-icon {
+    animation: none;
+  }
 }
 
 .card-img-top {

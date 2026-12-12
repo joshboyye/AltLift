@@ -1,4 +1,10 @@
 import { useEffect, useState } from "react";
+import {
+  exerciseKey,
+  loadSavedExercises,
+  readSavedIds,
+  setExerciseSaved,
+} from "../cards/savedExerciseStorage.js";
 import "./ExerciseLibrary.css";
 import TrainingSidebar from "../cards/TrainingSidebar.jsx";
 import ExerciseCard from "../cards/ExerciseCard.jsx";
@@ -43,6 +49,8 @@ export default function ExerciseLibrary() {
   const [routineNames] = useState(readRoutineNames);
   const [selectedSession, setSelectedSession] = useState(readSelectedRoutine);
   const [routineItems, setRoutineItems] = useState(readRoutineItems);
+  const [savedIds, setSavedIds] = useState(readSavedIds); //exercises the user saved
+  const [saveError, setSaveError] = useState(""); //if saving fails
   //API data & req status state
   const [exercises, setExercises] = useState([]); //exercise list from backend
   const [isLoading, setIsLoading] = useState(true); //bool state for loading backend response
@@ -85,6 +93,29 @@ export default function ExerciseLibrary() {
     loadExercises();
     return () => controller.abort();
   }, []);
+  //load which exercises the user already saved
+  useEffect(() => {
+    loadSavedExercises()
+      .then((saved) => setSavedIds(saved.map(exerciseKey)))
+      .catch(() => {});
+  }, []);
+
+  //heart button: save or unsave, and undo it if the request fails
+  async function toggleSaved(exercise) {
+    const id = exerciseKey(exercise);
+    const shouldSave = !savedIds.includes(id);
+    setSaveError("");
+    setSavedIds((ids) =>
+      shouldSave ? [...ids, id] : ids.filter((savedId) => savedId !== id),
+    );
+    try {
+      setSavedIds(await setExerciseSaved(exercise, shouldSave));
+    } catch (error) {
+      setSavedIds(readSavedIds());
+      setSaveError(error.message);
+    }
+  }
+
   //filter by selected muscle group/search keyword
   const searchTerm = searchQuery.trim().toLowerCase(); //trim whitespace, convert to lowercase
   const filteredExercises = exercises.filter((exercise) => {
@@ -209,6 +240,11 @@ export default function ExerciseLibrary() {
               </p>
             ) : filteredExercises.length > 0 ? (
               <>
+                {saveError && (
+                  <p className="exercise-catalog-state error" role="alert">
+                    {saveError}
+                  </p>
+                )}
                 <p className="exercise-catalog-count">
                   {filteredExercises.length}{" "}
                   {filteredExercises.length === 1 ? "exercise" : "exercises"}
@@ -221,6 +257,8 @@ export default function ExerciseLibrary() {
                       conflicts={preferenceConflicts(exercise, preferences)}
                       isAddDisabled={!routineNames.length}
                       onAddExercise={addExerciseToRoutine}
+                      isFavorite={savedIds.includes(exerciseKey(exercise))}
+                      onToggleFavorite={toggleSaved}
                     />
                   ))}
                 </div>
