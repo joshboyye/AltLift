@@ -4,6 +4,7 @@ import ExerciseCard from "../cards/ExerciseCard.jsx";
 import {
   exerciseKey,
   loadSavedExercises,
+  setExerciseSaved,
 } from "../cards/savedExerciseStorage.js";
 import "../exercise-library/ExerciseLibrary.css";
 import "./SavedExercises.css";
@@ -12,6 +13,7 @@ export default function SavedExercises() {
   const [savedExercises, setSavedExercises] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
+  const [removeError, setRemoveError] = useState("");
 
   //load the user's saved exercises
   useEffect(() => {
@@ -31,6 +33,21 @@ export default function SavedExercises() {
     };
   }, []);
 
+  //heart button on this page removes the exercise from saved
+  async function removeSaved(exercise) {
+    setRemoveError("");
+    try {
+      await setExerciseSaved(exercise, false);
+      setSavedExercises((current) =>
+        current.filter(
+          (saved) => exerciseKey(saved) !== exerciseKey(exercise),
+        ),
+      );
+    } catch (error) {
+      setRemoveError(error.message);
+    }
+  }
+
   return (
     <div className="tf-shell">
       <TrainingSidebar activePage="saved-exercises" />
@@ -38,6 +55,11 @@ export default function SavedExercises() {
         <section className="saved-exercises-page">
           <h1 className="page-slogan">Saved exercises</h1>
           <p>Exercises you save from the Exercise Library will appear here.</p>
+          {removeError && (
+            <p className="exercise-catalog-state error" role="alert">
+              {removeError}
+            </p>
+          )}
           {isLoading ? (
             <p className="exercise-catalog-state" role="status">
               Loading saved exercises...
@@ -53,6 +75,7 @@ export default function SavedExercises() {
                   key={exerciseKey(exercise)}
                   exercise={exercise}
                   isFavorite
+                  onToggleFavorite={removeSaved}
                 />
               ))}
             </div>
