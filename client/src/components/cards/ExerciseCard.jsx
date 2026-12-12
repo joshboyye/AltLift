@@ -6,6 +6,7 @@ export default function ExerciseCard({
   onToggleFavorite,
   onViewExercise,
   onAddExercise,
+  isAddDisabled = false,
 }) {
   const {
     _id,
@@ -59,6 +60,7 @@ export default function ExerciseCard({
           <button
             type="button"
             className="add-button"
+            disabled={isAddDisabled}
             onClick={() => onAddExercise?.(exercise)}
           >
             Add +

@@ -58,7 +58,7 @@ export default function Movement() {
       <TrainingSidebar activePage="movement" />
       <div className="tf-main">
         <main className="wp-container">
-          <h1>Your comfort comes first.</h1>
+          <h1 className="page-slogan">Your comfort comes first.</h1>
           <p className="wp-intro">
             Choose movements to avoid when building workouts and comparing
             alternatives.

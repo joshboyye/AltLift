@@ -275,10 +275,6 @@ export default function WorkoutPreview() {
       "Your comfort comes first.",
       "Choose movements to avoid when building workouts and comparing alternatives.",
     ],
-    programs: [
-      "The plans you come back to.",
-      "Load a saved program or look back at your recent sessions.",
-    ],
   };
   const heading = headings[page] || headings.workout;
   return (
@@ -293,7 +289,7 @@ export default function WorkoutPreview() {
         </header>
         <div className="wp-container">
           <p className="wp-kicker">LESS WAITING. MORE LIFTING.</p>
-          <h1>{heading[0]}</h1>
+          <h1 className="page-slogan">{heading[0]}</h1>
           <p className="wp-intro">{heading[1]}</p>
           <p className="tf-demo-note">
             Example workouts · AI and account services will be connected later.
@@ -922,88 +918,6 @@ export default function WorkoutPreview() {
                   )}
                 </section>
               </div>
-            </>
-          )}
-
-          {/* PROGRAMS PAGE: load or remove saved programs and review recorded sessions. */}
-          {page === "programs" && (
-            <>
-              <div className="tf-program-grid">
-                {training.programs.length === 0 && (
-                  <div className="tf-card wp-empty">
-                    <h2>A home for your go-to plans.</h2>
-                    <p>
-                      Create a sample workout, give it a name, and save it here.
-                    </p>
-                    <a href="#workout" className="tf-link">
-                      Build a workout →
-                    </a>
-                  </div>
-                )}
-                {training.programs.map((program) => (
-                  <article className="tf-card" key={program.id}>
-                    <span className="tf-pill">
-                      {focusLabel(program.profile.focus)}
-                    </span>
-                    <h2 className="tf-subheading">{program.title}</h2>
-                    <p className="wp-note">
-                      {program.items.length} exercises ·{" "}
-                      {goalLabel(program.profile.goal)}
-                    </p>
-                    <p className="wp-note">
-                      {blockedItems(program, profile, flags).length
-                        ? "Review this program against your current gym and movement preferences."
-                        : "Matches your current equipment and movement preferences."}
-                    </p>
-                    <button
-                      className="wp-primary"
-                      disabled={!!session}
-                      onClick={() => {
-                        commit({
-                          ...training,
-                          active: structuredClone(program),
-                        });
-                        window.location.hash = "workout";
-                      }}
-                    >
-                      Load program →
-                    </button>
-                    <button
-                      className="tf-text-button"
-                      onClick={() =>
-                        commit(
-                          {
-                            ...training,
-                            programs: training.programs.filter(
-                              (p) => p.id !== program.id,
-                            ),
-                          },
-                          "Saved program removed. Your current workout is still available.",
-                        )
-                      }
-                    >
-                      Remove saved program
-                    </button>
-                  </article>
-                ))}
-              </div>
-              <section className="tf-card tf-history">
-                <h2>Recent sessions</h2>
-                {training.history.length ? (
-                  training.history.map((h) => (
-                    <div key={h.id}>
-                      <strong>{h.title}</strong>
-                      <span>
-                        {new Date(h.date).toLocaleDateString()} · {h.completed}
-                        {Number.isInteger(h.total) ? `/${h.total}` : ""}{" "}
-                        exercises complete
-                      </span>
-                    </div>
-                  ))
-                ) : (
-                  <p className="wp-note">Recorded sessions will appear here.</p>
-                )}
-              </section>
             </>
           )}
 

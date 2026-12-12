@@ -7,7 +7,7 @@ import {
 } from "../cards/preferenceStorage.js";
 import { patternLabel } from "../cards/swapFilters.js";
 import TrainingSidebar from "../cards/TrainingSidebar.jsx";
-import "./Equipment.css";
+import "../workout/WorkoutPage.css";
 
 export default function Equipment() {
   const [saved, setSaved] = useState(readPreferences);
@@ -64,7 +64,7 @@ export default function Equipment() {
       <TrainingSidebar activePage="gym" />
       <div className="tf-main">
         <main className="wp-container">
-          <h1>Your gym. Your possibilities.</h1>
+          <h1 className="page-slogan">Your gym. Your possibilities.</h1>
           <p className="wp-intro">
             Choose the equipment you have, then save your gym setup.
           </p>

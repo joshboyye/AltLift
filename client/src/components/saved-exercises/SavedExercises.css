@@ -11,6 +11,15 @@
   font-size: 32px;
 }
 
+.saved-exercises-page h1.page-slogan {
+  margin: 0 0 8px;
+  color: #1d241e;
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: -1.3px;
+  line-height: 46px;
+}
+
 .saved-exercises-page p {
   color: #6e776b;
   line-height: 1.6;

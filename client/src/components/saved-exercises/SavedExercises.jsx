@@ -7,7 +7,7 @@ export default function SavedExercises() {
       <TrainingSidebar activePage="saved-exercises" />
       <main className="tf-main">
         <section className="saved-exercises-page">
-          <h1>Saved exercises</h1>
+          <h1 className="page-slogan">Saved exercises</h1>
           <p>Exercises you save from the Exercise Library will appear here.</p>
           {/* <a href="#exercise-library">Browse the Exercise Library</a> */}
           <p className="saved-exercises-note">

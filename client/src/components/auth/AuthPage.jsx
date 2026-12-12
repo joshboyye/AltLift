@@ -383,9 +383,6 @@ export default function AuthPage({ brand }) {
                 : "Your saved workouts. Your equipment. Your next best move."}
             </p>
           </div>
-          <p className="auth-switch">
-            <a href="#workout-preview">Explore the workout preview →</a>
-          </p>
         </div>
 
         <footer className="auth-content-footer">

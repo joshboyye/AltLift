@@ -3,7 +3,13 @@ import "./ExerciseLibrary.css";
 import TrainingSidebar from "../cards/TrainingSidebar.jsx";
 import ExerciseCard from "../cards/ExerciseCard.jsx";
 import { API_BASE_URL } from "../../api.js";
-
+import {
+  readRoutineNames,
+  readRoutineItems,
+  readSelectedRoutine,
+  saveRoutineItems,
+  saveSelectedRoutine,
+} from "../cards/routineStorage.js";
 //muscle list
 const MUSCLES = [
   "All muscles",
@@ -32,7 +38,9 @@ export default function ExerciseLibrary() {
   //filter and ui selection state
   const [selectedMuscle, setSelectedMuscle] = useState("All muscles"); //select muscle
   const [searchQuery, setSearchQuery] = useState(""); //search term
-  const [selectedSession, setSelectedSession] = useState(""); //select workout
+  const [routineNames] = useState(readRoutineNames);
+  const [selectedSession, setSelectedSession] = useState(readSelectedRoutine);
+  const [routineItems, setRoutineItems] = useState(readRoutineItems);
   //API data & req status state
   const [exercises, setExercises] = useState([]); //exercise list from backend
   const [isLoading, setIsLoading] = useState(true); //bool state for loading backend response
@@ -107,6 +115,23 @@ export default function ExerciseLibrary() {
 
     return matchesMuscle && searchableText.includes(searchTerm);
   });
+  function addExerciseToRoutine(exercise) {
+    const updatedItems = {
+      ...routineItems,
+      [selectedSession]: [
+        ...(routineItems[selectedSession] || []),
+        {
+          id: crypto.randomUUID(),
+          exercise,
+          sets: "3",
+          reps: "10",
+        },
+      ],
+    };
+    saveRoutineItems(updatedItems);
+    setRoutineItems(updatedItems);
+    window.alert("Successfully added!");
+  }
 
   return (
     <div className="tf-shell">
@@ -114,7 +139,9 @@ export default function ExerciseLibrary() {
       <main className="tf-main">
         <div className="exercise-library-page">
           <div className="exercise-library-header">
-            <h1 className="exercise-library-title">Exercise library</h1>
+            <h1 className="exercise-library-title page-slogan">
+              Exercise library
+            </h1>
             <p className="exercise-library-subtitle">
               Browse available exercises and filter by muscle or search term.
             </p>
@@ -144,6 +171,28 @@ export default function ExerciseLibrary() {
                 ))}
               </select>
             </div>
+            <label
+              className="session-dropdown-caption"
+              htmlFor="filter-session"
+            >
+              Add to:
+            </label>
+            <div className="session-dropdown">
+              <select
+                id="filter-session"
+                value={selectedSession}
+                onChange={(event) => {
+                  setSelectedSession(event.target.value);
+                  saveSelectedRoutine(event.target.value);
+                }}
+              >
+                {routineNames.map((routine) => (
+                  <option key={routine} value={routine}>
+                    {routine}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
           <section className="exercise-catalog" aria-label="Exercise catalog">
@@ -166,9 +215,8 @@ export default function ExerciseLibrary() {
                     <ExerciseCard
                       key={exercise._id || exercise.identifier}
                       exercise={exercise}
-                      onAddExercise={(exercise) =>
-                        console.log("Add clicked:", exercise)
-                      }
+                      isAddDisabled={!routineNames.length}
+                      onAddExercise={addExerciseToRoutine}
                     />
                   ))}
                 </div>
