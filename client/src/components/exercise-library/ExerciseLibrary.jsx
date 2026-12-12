@@ -218,6 +218,7 @@ export default function ExerciseLibrary() {
                     <ExerciseCard
                       key={exercise._id || exercise.identifier}
                       exercise={exercise}
+                      conflicts={preferenceConflicts(exercise, preferences)}
                       isAddDisabled={!routineNames.length}
                       onAddExercise={addExerciseToRoutine}
                     />

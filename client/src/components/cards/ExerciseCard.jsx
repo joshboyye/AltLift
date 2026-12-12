@@ -7,6 +7,7 @@ export default function ExerciseCard({
   onViewExercise,
   onAddExercise,
   isAddDisabled = false,
+  conflicts = [],
 }) {
   const blocked = conflicts.length > 0;
   const {
@@ -70,9 +71,8 @@ export default function ExerciseCard({
           <button
             type="button"
             className="add-button"
-            disabled={isAddDisabled}
+            disabled={isAddDisabled || blocked}
             onClick={() => onAddExercise?.(exercise)}
-            disabled={blocked}
           >
             {blocked ? "Not available" : "Add +"}
           </button>
