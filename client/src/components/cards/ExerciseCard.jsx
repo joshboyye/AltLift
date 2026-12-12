@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "./ExerciseCard.css";
 
 export default function ExerciseCard({
@@ -9,6 +10,7 @@ export default function ExerciseCard({
   isAddDisabled = false,
   conflicts = [],
 }) {
+  const [popping, setPopping] = useState(false);
   const blocked = conflicts.length > 0;
   const {
     _id,
@@ -27,8 +29,14 @@ export default function ExerciseCard({
       <div className="card-top">
         <button
           type="button"
-          className={`favorite-button${isFavorite ? " is-favorite" : ""}`}
-          onClick={() => onToggleFavorite?.(exercise)}
+          className={`favorite-button${isFavorite ? " is-favorite" : ""}${
+            popping ? " is-popping" : ""
+          }`}
+          onClick={() => {
+            if (!isFavorite) setPopping(true);
+            onToggleFavorite?.(exercise);
+          }}
+          onAnimationEnd={() => setPopping(false)}
           aria-pressed={isFavorite}
           aria-label={`${isFavorite ? "Remove" : "Add"} ${name} ${
             isFavorite ? "from" : "to"

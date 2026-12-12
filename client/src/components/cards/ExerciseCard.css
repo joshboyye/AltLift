@@ -71,6 +71,27 @@
   fill: currentColor;
 }
 
+.favorite-button.is-popping .favorite-icon {
+  animation: heart-pop 0.3s ease-out;
+}
+
+@keyframes heart-pop {
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .favorite-button,
+  .favorite-icon {
+    transition: none;
+  }
+
+  .favorite-button.is-popping .favorite-icon {
+    animation: none;
+  }
+}
+
 .card-img-top {
   display: block;
   width: 100%;
