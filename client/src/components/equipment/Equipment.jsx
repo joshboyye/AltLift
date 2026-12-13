@@ -84,8 +84,8 @@ export default function Equipment() {
           )}
           {!saved.equipment.length && (
             <p className="tf-warning" role="note">
-              You haven't saved your gym yet, so swaps show every exercise.
-              Pick a preset or your equipment below and save.
+              You haven't saved your gym yet, so swaps show every exercise. Pick
+              a preset or your equipment below and save.
             </p>
           )}
           <form onSubmit={saveEquipment}>

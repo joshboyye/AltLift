@@ -133,8 +133,6 @@ export default function ProfilePage() {
           <div className="profile-content-grid">
             <div className="profile-form-card">
               <div className="profile-section">
-                <p className="profile-section-eyebrow">YOUR PROFILE</p>
-
                 <div className="profile-field">
                   <label className="profile-label">Display name</label>
                   <input

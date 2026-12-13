@@ -176,8 +176,7 @@ export default function App() {
 function renderPage(hash) {
   if (hash === "#profile") return <ProfilePage />;
   if (hash === "#exercise-library") return <ExerciseLibrary />;
-  if (hash === "#saved-exercises") return <SavedExercises />;
-  if (hash === "#test") return <ExerciseCard />;
+  // if (hash === "#saved-exercises") return <SavedExercises />;
   if (hash === "#workout" || hash === "#workout-routine")
     return <WorkoutPage />;
   if (hash === "#gym") return <Equipment />;

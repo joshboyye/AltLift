@@ -76,18 +76,10 @@ export default function Movement() {
             </div>
           )}
           <form className="tf-card tf-form" onSubmit={handleSave}>
-            <h2>Movement &amp; mobility preferences</h2>
-            <label className="tf-field">
-              <span>Preference name (optional)</span>
-              <input
-                name="name"
-                defaultValue={saved.movementPrefName}
-                maxLength={80}
-                placeholder="e.g. Avoid overhead movements"
-              />
-            </label>
+            <h3>
+              <strong>Movement &amp; mobility flags</strong>
+            </h3>
             <fieldset className="tf-patterns">
-              <legend>Movements to avoid</legend>
               {movementOptions.map((pattern) => (
                 <label className="tf-checkbox" key={pattern}>
                   <input
@@ -105,24 +97,11 @@ export default function Movement() {
                 </label>
               ))}
             </fieldset>
-            <label className="tf-field">
-              <span>Your notes (optional)</span>
-              <textarea
-                name="notes"
-                defaultValue={saved.movementNotes}
-                maxLength={600}
-                placeholder="Anything you want to remember about your training?"
-              />
-            </label>
-            <p className="wp-note">
-              Selected movement types are excluded from new workouts and swaps.
-              Free-text notes are saved for your reference and do not change
-              filtering.
-            </p>
             <button className="wp-primary" type="submit">
               Save preferences <span>✓</span>
             </button>
             <p className="wp-note">
+              Selected movement types are excluded from new workouts and swaps.
               These preferences do not diagnose or treat injuries. Seek
               qualified advice about pain or injury concerns.
             </p>

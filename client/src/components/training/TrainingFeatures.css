@@ -477,9 +477,7 @@ ol.tf-exercise-list {
 .routine-exercise-card {
   position: relative;
 }
-.routine-exercise-heading h3 {
-  padding-right: 56px;
-}
+
 .routine-exercise-delete {
   position: absolute;
   top: 19px;
@@ -1009,4 +1007,35 @@ ol.tf-exercise-list {
   font-weight: 600;
   letter-spacing: -1.3px;
   line-height: 46px;
+}
+
+.tf-item-inputs .wp-swap {
+  align-self: flex-end;
+  height: 39px;
+  min-height: 0;
+  padding: 0 18px;
+  white-space: nowrap;
+}
+
+.routine-exercise-card .routine-exercise-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.routine-exercise-card .routine-exercise-heading h3 {
+  margin: 0;
+  padding: 0;
+}
+
+.routine-exercise-card .routine-exercise-heading .routine-exercise-delete {
+  position: static;
+  margin: 0;
+  padding: 0;
+  line-height: 1.4;
+}
+
+.tf-card > .tf-field:first-child {
+  margin-top: 0;
 }

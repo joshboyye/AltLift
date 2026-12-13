@@ -222,8 +222,7 @@ export default function AuthPage({ brand }) {
         </div>
 
         <footer className="auth-story-footer">
-          <p>A different lift. The same momentum.</p>
-          <span>Made for the way you actually train.</span>
+          <span>AltLift / Your training space</span>
         </footer>
       </section>
 
@@ -239,7 +238,7 @@ export default function AuthPage({ brand }) {
         <div className={`auth-form-area ${signup ? "auth-signup" : ""}`}>
           <div className="auth-form-heading">
             <p className="auth-eyebrow">
-              {signup ? "Start your journey" : "Good to have you back"}
+              {signup ? "Start your journey" : "Continue your journey"}
             </p>
             <h1 id="auth-heading">
               {signup ? "Make room for progress." : "Welcome back."}
@@ -374,20 +373,9 @@ export default function AuthPage({ brand }) {
               {signup ? "Log in" : "Create an account"}
             </a>
           </p>
-
-          <div className="auth-form-footer">
-            <AuthIcon name={signup ? "check" : "swap"} size={19} />
-            <p>
-              {signup
-                ? "Save your workouts and equipment in one place."
-                : "Your saved workouts. Your equipment. Your next best move."}
-            </p>
-          </div>
         </div>
 
-        <footer className="auth-content-footer">
-          AltLift / Your training space
-        </footer>
+        <footer className="auth-content-footer"></footer>
       </section>
     </main>
   );
