@@ -46,6 +46,7 @@ export default function ExerciseLibrary() {
   //filter and ui selection state
   const [selectedMuscle, setSelectedMuscle] = useState("All muscles"); //select muscle
   const [searchQuery, setSearchQuery] = useState(""); //search term
+  const [favoritesOnly, setFavoritesOnly] = useState(false); //only show hearted exercises
   const [routineNames] = useState(readRoutineNames);
   const [selectedSession, setSelectedSession] = useState(readSelectedRoutine);
   const [routineItems, setRoutineItems] = useState(readRoutineItems);
@@ -147,7 +148,12 @@ export default function ExerciseLibrary() {
       .join(" ")
       .toLowerCase();
 
-    return matchesMuscle && searchableText.includes(searchTerm);
+    const matchesFavorites =
+      !favoritesOnly || savedIds.includes(exerciseKey(exercise));
+
+    return (
+      matchesMuscle && matchesFavorites && searchableText.includes(searchTerm)
+    );
   });
   function addExerciseToRoutine(exercise) {
     const updatedItems = {
@@ -203,6 +209,19 @@ export default function ExerciseLibrary() {
                     {muscle}
                   </option>
                 ))}
+              </select>
+            </div>
+            <div className="muscle-dropdown">
+              <select
+                id="filter-favorites"
+                aria-label="Show favorites"
+                value={favoritesOnly ? "favorites" : "all"}
+                onChange={(e) =>
+                  setFavoritesOnly(e.target.value === "favorites")
+                }
+              >
+                <option value="all">All exercises</option>
+                <option value="favorites">Favorites</option>
               </select>
             </div>
             <label
