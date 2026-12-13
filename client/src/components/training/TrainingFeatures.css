@@ -164,18 +164,27 @@
 }
 .routine-header {
   display: flex;
-  align-items: end;
-  justify-content: flex-start;
-  gap: 16px;
   flex-wrap: wrap;
-  padding-bottom: 18px;
+  align-items: flex-end;
+  gap: 16px;
+  padding-bottom: 6px;
   border-bottom: 1px solid #dce4d2;
 }
 .routine-dropdown {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.routine-form-error {
+  flex-basis: 100%;
+  margin: 0;
+}
+.routine-title-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
   gap: 12px;
-  flex: 0 0 auto;
 }
 .routine-dropdown label {
   color: #34482b;

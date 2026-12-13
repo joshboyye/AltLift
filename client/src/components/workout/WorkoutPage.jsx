@@ -27,12 +27,18 @@ export default function WorkoutPage() {
   const [routineExercises, setRoutineExercises] = useState([]);
   const [deleteRoutineMessage, setDeleteRoutineMessage] = useState("");
 
-  //Modify title
+  //Add title
   const [newTitle, setNewTitle] = useState("");
 
+  //Rename Title
+  const [renameTitle, setRenameTitle] = useState("");
+
+  //Rename form
+  const [showRename, setShowRename] = useState(false);
   //Error message
   const [routineExerciseError, setRoutineExerciseError] = useState("");
   const [formError, setFormError] = useState("");
+  const [renameError, setRenameError] = useState("");
 
   //Use the saved selection, or the first workout if it is no longer available
   const activeRoutine = routineNames.includes(selectedRoutine)
@@ -80,7 +86,7 @@ export default function WorkoutPage() {
   useEffect(() => {
     async function loadRoutines() {
       try {
-        const response = await fetch(`${API_BASE_URL}/api/routines`, {
+        const response = await fetch(`${API_BASE_URL}/api/workouts`, {
           headers: getAuthHeaders(),
         });
         const data = await response.json().catch(() => null);
@@ -160,15 +166,84 @@ export default function WorkoutPage() {
     setFormError("");
 
     try {
-      await fetch(
-        `${API_BASE_URL}/api/routines/${encodeURIComponent(routineToDelete)}`,
+      const response = await fetch(
+        `${API_BASE_URL}/api/workouts/${encodeURIComponent(routineToDelete)}`,
         { method: "DELETE", headers: getAuthHeaders() },
       );
+      if (!response.ok) {
+        const result = await response.json().catch(() => ({}));
+        throw new Error(
+          result.message || `Delete failed (${response.status}).`,
+        );
+      }
     } catch (error) {
-      console.error("Failed to delete routine: ", error);
+      console.error("Failed to delete routine:", error);
+      setLogError(
+        error instanceof Error ? error.message : "Failed to delete routine.",
+      );
     }
   }
 
+  //Rename workout
+  async function renameSelectedRoutine(event) {
+    event.preventDefault();
+    const oldName = activeRoutine;
+    const newName = renameTitle.trim();
+
+    if (!oldName) return;
+    if (!newName) {
+      setRenameError("Enter a title: ");
+      return;
+    }
+
+    if (newName === oldName) {
+      setRenameError("Title used!");
+      return;
+    }
+
+    if (
+      routineNames.some(
+        (routine) =>
+          routine !== oldName &&
+          routine.toLowerCase() === newName.toLowerCase(),
+      )
+    ) {
+      setRenameError("Error: Title already used!");
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/api/workouts/${encodeURIComponent(oldName)}`,
+        {
+          method: "PUT",
+          headers: { "Content-Type": "application/json", ...getAuthHeaders() },
+          body: JSON.stringify({ newName }),
+        },
+      );
+      if (!response.ok) {
+        const result = await response.json().catch(() => ({}));
+        throw new Error(
+          result.message || `Renamed failed (${response.status})`,
+        );
+      }
+    } catch (error) {
+      setRenameError(
+        error instanceof Error ? error.message : "Failed to rename workout.",
+      );
+      return;
+    }
+
+    //Moved saved exercises from old workout title to new one
+    const { [oldName]: movedItems, ...otherItems } = routineItems;
+    saveUpdatedItems({ ...otherItems, [newName]: movedItems || [] });
+    updateRoutines(routineNames.map((r) => (r === oldName ? newName : r)));
+    selectRoutine(newName);
+    setRenameTitle("");
+    setRenameError("");
+    setShowRename(false);
+    setDeleteRoutineMessage("");
+  }
   //Keep the saved data and the page state in sync
   function saveUpdatedItems(updatedItems) {
     saveRoutineItems(updatedItems);
@@ -212,7 +287,7 @@ export default function WorkoutPage() {
   }
 
   //Add routine to backend
-  async function sendRoutine(url) {
+  async function sendRoutine(url, successText) {
     console.log("log button clicked");
     setLogMessage("");
     setLogError("");
@@ -255,7 +330,7 @@ export default function WorkoutPage() {
             `Failed to log session (${response.status}).`,
         );
       }
-      setLogMessage(`Logged "${activeRoutine}".`);
+      setLogMessage(successText);
     } catch (error) {
       setLogError(
         error instanceof Error ? error.message : "Failed to log session!",
@@ -264,7 +339,7 @@ export default function WorkoutPage() {
   }
 
   function handleSaveRoutine() {
-    sendRoutine(`${API_BASE_URL}/api/routines`, `Saved routine!`);
+    sendRoutine(`${API_BASE_URL}/api/workouts`, `Saved routine!`);
   }
 
   function handleLogSession() {
@@ -318,6 +393,7 @@ export default function WorkoutPage() {
                   <button className="wp-primary" type="submit">
                     Add workout
                   </button>
+
                   {formError && (
                     <p className="routine-form-error" role="alert">
                       {formError}
@@ -337,6 +413,7 @@ export default function WorkoutPage() {
                         <a className="tf-text-button" href="#exercise-library">
                           See exercises
                         </a>
+
                         <button
                           className="tf-text-button"
                           type="button"
@@ -344,9 +421,54 @@ export default function WorkoutPage() {
                         >
                           Delete workout
                         </button>
+
+                        <button
+                          className="tf-text-button"
+                          type="button"
+                          onClick={() => {
+                            setShowRename((prev) => !prev);
+                            setRenameError("");
+                          }}
+                        >
+                          Rename workout
+                        </button>
                       </div>
                     </div>
                   </section>
+                  {showRename && (
+                    <form
+                      className="routine-title-form"
+                      onSubmit={renameSelectedRoutine}
+                    >
+                      <label className="tf-field">
+                        <span>Rename workout</span>
+                        <input
+                          value={renameTitle}
+                          maxLength={60}
+                          onChange={(event) => {
+                            setRenameTitle(event.target.value);
+                            setRenameError("");
+                          }}
+                        />
+                        <button
+                          className="tf-text-button"
+                          type="button"
+                          onClick={() => {
+                            setShowRename(false);
+                            setRenameTitle("");
+                            setRenameError("");
+                          }}
+                        >
+                          Cancel
+                        </button>
+                        {renameError && (
+                          <p className="routine-form-error" role="alert">
+                            {renameError}
+                          </p>
+                        )}
+                      </label>
+                    </form>
+                  )}
                   <WorkoutRoutineCard
                     routine={activeRoutine}
                     items={selectedRoutineItems}
@@ -364,20 +486,23 @@ export default function WorkoutPage() {
                     }
                     exerciseLoadError={routineExerciseError}
                   />
-                  <button
-                    className="wp-primary"
-                    type="button"
-                    onClick={handleSaveRoutine}
-                  >
-                    <span>✓ Save Workout</span>
-                  </button>
-                  <button
-                    className="wp-primary"
-                    type="button"
-                    onClick={handleLogSession}
-                  >
-                    <span>✓ Log Session</span>
-                  </button>
+                  <div className="workout-actions">
+                    <button
+                      className="log-button"
+                      type="button"
+                      onClick={handleLogSession}
+                    >
+                      <span>Log Session</span>
+                    </button>
+                    <button
+                      className="wp-primary"
+                      type="button"
+                      onClick={handleSaveRoutine}
+                    >
+                      <span>✓ Save Workout</span>
+                    </button>
+                  </div>
+
                   {logMessage && <p role="status">{logMessage}</p>}
                   {logError && <p role="alert">{logError}</p>}
                 </>

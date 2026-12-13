@@ -1,26 +1,26 @@
 import express from "express";
 
 import {
-    getWorkouts,
-    createWorkout,
-    updateWorkout,
-    deleteWorkout
+  getWorkouts,
+  saveWorkout,
+  deleteWorkout,
+  renameWorkout,
 } from "../controllers/workoutController.js";
 
-import protect from "../middleware/authMiddleware.js"
+import protect from "../middleware/authMiddleware.js";
 
-const router = express.Router()
+const router = express.Router();
 
 // Get all saved workouts
-router.get("/", protect, getWorkouts)
+router.get("/", protect, getWorkouts);
 
 // Save a new workout
-router.post("/", protect, createWorkout)
-
-// Update an existing workout
-router.put("/:id", protect, updateWorkout)
+router.post("/", protect, saveWorkout);
 
 // Delete an esxisting workout
-router.delete("/:id", protect, deleteWorkout)
+router.delete("/:routineName", protect, deleteWorkout);
 
-export default router
+//Rename workout
+router.put("/:routineName", protect, renameWorkout);
+
+export default router;

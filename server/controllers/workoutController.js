@@ -16,18 +16,24 @@ export const getWorkouts = async (req, res) => {
   }
 };
 
-// Create a new workout for the authenticated user
-export const createWorkout = async (req, res) => {
+// Create a new workout for the authenticated user or save existing
+export const saveWorkout = async (req, res) => {
+  console.log("saveWorkout running", req.body.routineName);
   try {
     const { routineName, exercises } = req.body;
 
-    const workout = await WorkoutRoutine.create({
-      routineName,
-      exercises,
-      user: req.user._id,
-    });
+    const workout = await WorkoutRoutine.findOneAndUpdate(
+      { user: req.user._id, routineName },
+      { $set: { exercises } },
+      {
+        upsert: true,
+        new: true,
+        runValidators: true,
+        setDefaultsOnInsert: true,
+      },
+    );
 
-    res.status(201).json({
+    res.status(200).json({
       message: "Workout saved successfully",
       workout,
     });
@@ -39,41 +45,39 @@ export const createWorkout = async (req, res) => {
   }
 };
 
-// Update existing workout from authenticated user
-export const updateWorkout = async (req, res) => {
+//Rename workout
+export const renameWorkout = async (req, res) => {
   try {
-    const { routineName, exercises } = req.body;
-
-    const workout = await WorkoutRoutine.findOneAndUpdate(
-      {
-        _id: req.params.id,
-        user: req.user._id,
-      },
-      {
-        $set: {
-          routineName,
-          exercises,
-        },
-      },
-      {
-        returnDocument: "after",
-        runValidators: true,
-      },
-    );
-
-    if (!workout) {
-      return res.status(404).json({
-        message: "Workout not found",
+    const newName = req.body.newName?.trim();
+    if (!newName) {
+      res.status(400).json({
+        message: "New name required!",
       });
     }
 
+    //Check for duplicate naming
+    const existing = await WorkoutRoutine.findOneAndDelete({
+      user: req.user._id,
+      routineName: req.params.routineName,
+    });
+
+    if (existing && existing.routineName !== req.params.routineName) {
+      return res.status(409).json({ message: "Title already used" });
+    }
+
+    await WorkoutRoutine.findOneAndUpdate(
+      { user: req.user._id, routineName: req.params.routineName },
+      { $set: { routineName: newName } },
+      { runValidators: true },
+    );
+
+    //No matches, allow for renaming
     res.status(200).json({
-      message: "Workout updated successfully",
-      workout,
+      message: "Workout renamed successfully",
     });
   } catch (error) {
-    res.status(400).json({
-      message: "Failed to update workout",
+    res.status(500).json({
+      message: "Failed to rename workout",
       error: error.message,
     });
   }
@@ -82,16 +86,10 @@ export const updateWorkout = async (req, res) => {
 // Delete existing workout for authenticated user
 export const deleteWorkout = async (req, res) => {
   try {
-    const workout = await WorkoutRoutine.findOneAndDelete({
-      _id: req.params.id,
+    await WorkoutRoutine.findOneAndDelete({
       user: req.user._id,
+      routineName: req.params.routineName,
     });
-
-    if (!workout) {
-      return res.status(404).json({
-        message: "Workout not found",
-      });
-    }
 
     res.status(200).json({
       message: "Workout deleted successfully",

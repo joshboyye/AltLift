@@ -9,3 +9,32 @@
 .workout-page .tf-workout-layout {
   grid-template-columns: minmax(0, 1fr);
 }
+.workout-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.workout-actions .wp-primary {
+  flex: 0 0 auto;
+  width: auto;
+  margin: 0;
+  padding: 12px 24px;
+}
+
+.workout-actions .log-button {
+  min-height: 46px;
+  padding: 12px 24px;
+  border: 1px solid #b5cb9b;
+  border-radius: 6px;
+  background: #c7f575;
+  color: #293725;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.workout-actions .log-button:hover {
+  background: #98bb6c;
+}
