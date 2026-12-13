@@ -286,6 +286,10 @@ export default function ExerciseLibrary() {
               <p className="exercise-catalog-state">
                 The exercise library is empty.
               </p>
+            ) : favoritesOnly && savedIds.length === 0 ? (
+              <p className="exercise-catalog-state">
+                No favorites yet. Tap the heart on an exercise to add it here.
+              </p>
             ) : (
               <p className="exercise-catalog-state">
                 No exercises match those filters.
