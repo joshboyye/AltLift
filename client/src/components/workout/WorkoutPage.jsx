@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { API_BASE_URL } from "../../api.js";
+import { API_BASE_URL, getAuthHeaders } from "../../api.js";
 import TrainingSidebar from "../cards/TrainingSidebar.jsx";
 import WorkoutRoutineCard from "../cards/WorkoutRoutineCard.jsx";
 import {
@@ -14,6 +14,9 @@ import {
 import "./WorkoutPage.css";
 
 export default function WorkoutPage() {
+  //For log button
+  const [logError, setLogError] = useState("");
+  const [logMessage, setLogMessage] = useState("");
   //Load saved workout data from this browser
   const [routineNames, setRoutineNames] = useState(readRoutineNames);
   const [routineItems, setRoutineItems] = useState(readRoutineItems);
@@ -163,6 +166,59 @@ export default function WorkoutPage() {
     };
     saveUpdatedItems(updatedItems);
   }
+
+  //Add routine to backend
+  async function logSession() {
+    console.log("log button clicked");
+    setLogMessage("");
+    setLogError("");
+
+    if (!activeRoutine || selectedRoutineItems.length === 0) {
+      setLogError("Add an exercise before logging.");
+      return;
+    }
+
+    const payload = {
+      routineName: activeRoutine,
+      exercises: selectedRoutineItems.map((item) => ({
+        exercise: item.exercise?._id ?? item.exercise?.id,
+        sets: Number(item.sets),
+        reps: Number(item.reps),
+      })),
+    };
+
+    if (
+      payload.exercises.some((e) => !e.exercise || e.sets < 1 || e.reps < 1)
+    ) {
+      setLogError("Add valid reps and sets to continue.");
+      return;
+    }
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/workouts`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...getAuthHeaders(),
+        },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(
+          result.error ||
+            result.message ||
+            `Failed to log session (${response.status}).`,
+        );
+      }
+      setLogMessage(`Logged "${activeRoutine}".`);
+    } catch (error) {
+      setLogError(
+        error instanceof Error ? error.message : "Failed to log session!",
+      );
+    }
+  }
+
   return (
     <div className="workout-preview tf-shell workout-page">
       <TrainingSidebar activePage="workout" />
@@ -256,10 +312,15 @@ export default function WorkoutPage() {
                     }
                     exerciseLoadError={routineExerciseError}
                   />
-                  {/*Connect this button*/}
-                  <button className="wp-primary" type="button">
+                  <button
+                    className="wp-primary"
+                    type="button"
+                    onClick={logSession}
+                  >
                     <span>✓ Log Session</span>
                   </button>
+                  {logMessage && <p role="status">{logMessage}</p>}
+                  {logError && <p role="alert">{logError}</p>}
                 </>
               )}
             </section>

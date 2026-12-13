@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import TrainingSidebar from "../cards/TrainingSidebar.jsx";
+import SavedRoutineCard from "../cards/SavedRoutineCard.jsx";
 import "../workout/WorkoutPage.css";
+import "../saved-programs/SavedPrograms.css";
 
 export default function SavedPrograms() {
   useEffect(() => {
@@ -13,8 +15,9 @@ export default function SavedPrograms() {
       <div className="tf-main">
         <main className="wp-container">
           <h1 className="page-slogan">Saved programs</h1>
-          <section className="tf-card wp-empty" role="status">
-            <h2>Saving sessions not available right now.</h2>
+          <p className="wp-intro">See your logged sessions.</p>
+          <section>
+            <SavedRoutineCard />
           </section>
           <footer className="wp-footer">
             <span>MADE FOR THE WAY YOU ACTUALLY TRAIN.</span>
