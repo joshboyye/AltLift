@@ -9,7 +9,8 @@
     "seed:exercises": "node seed/seedExercises.js",
     "seed:users": "node seed/seedUsers.js",
     "seed:profiles": "node seed/seedProfiles.js",
-    "seed:preferences": "node seed/seedPreferences.js"
+    "seed:preferences": "node seed/seedPreferences.js",
+    "seed:workouts": "node seed/seedWorkoutRoutines.js"
   },
   "keywords": [],
   "author": "",

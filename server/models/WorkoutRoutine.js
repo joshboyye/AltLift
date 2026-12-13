@@ -39,4 +39,4 @@ const workoutRoutineSchema = new mongoose.Schema(
 
 const WorkoutRoutine = mongoose.model("WorkoutRoutine", workoutRoutineSchema);
 
-export default WorkoutRoutine;
+export default WorkoutRoutine
