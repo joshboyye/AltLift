@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { API_BASE_URL, getAuthHeaders } from "../../api.js";
-import "./SavedProgramCard.css";
+import "./SavedSessionCard.css";
 const STORAGE_KEY = "altlift_workouts";
 const ROUTINE_API_URL = `${API_BASE_URL}/api/sessions`;
 

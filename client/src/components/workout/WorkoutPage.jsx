@@ -76,6 +76,38 @@ export default function WorkoutPage() {
     loadExercises();
     return () => controller.abort();
   }, []);
+  //load routines
+  useEffect(() => {
+    async function loadRoutines() {
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/routines`, {
+          headers: getAuthHeaders(),
+        });
+        const data = await response.json().catch(() => null);
+        if (!response.ok || !Array.isArray(data)) return;
+
+        const items = {};
+        data.forEach((r) => {
+          items[r.routineName] = r.exercises.map((e) => ({
+            id: e._id,
+            exercise: e.exercise,
+            sets: String(e.sets),
+            reps: String(e.reps),
+          }));
+        });
+
+        const names = [
+          ...new Set([...routineNames, ...data.map((r) => r.routineName)]),
+        ];
+        saveRoutineNames(names);
+        setRoutineNames(names);
+        saveUpdatedItems({ ...items, ...routineItems });
+      } catch (error) {
+        console.error("Failed to load routines:", error);
+      }
+    }
+    loadRoutines();
+  }, []);
 
   //Save workout names in local storage and update the page
   function updateRoutines(nextRoutines) {
@@ -111,18 +143,30 @@ export default function WorkoutPage() {
   }
 
   //Remove a workout routine
-  function deleteSelectedRoutine() {
+  async function deleteSelectedRoutine() {
     if (!activeRoutine) return;
+    const routineToDelete = activeRoutine;
+
     const remainingRoutines = routineNames.filter(
-      (routine) => routine !== activeRoutine,
+      (routine) => routine !== routineToDelete,
     );
+
     updateRoutines(remainingRoutines);
-    removeRoutineItems(activeRoutine);
+    removeRoutineItems(routineToDelete);
     setRoutineItems(readRoutineItems());
     selectRoutine(remainingRoutines[0] || "");
-    setDeleteRoutineMessage(remainingRoutines.length ? activeRoutine : "");
+    setDeleteRoutineMessage(remainingRoutines.length ? routineToDelete : "");
     setNewTitle("");
     setFormError("");
+
+    try {
+      await fetch(
+        `${API_BASE_URL}/api/routines/${encodeURIComponent(routineToDelete)}`,
+        { method: "DELETE", headers: getAuthHeaders() },
+      );
+    } catch (error) {
+      console.error("Failed to delete routine: ", error);
+    }
   }
 
   //Keep the saved data and the page state in sync
@@ -168,7 +212,7 @@ export default function WorkoutPage() {
   }
 
   //Add routine to backend
-  async function logSession() {
+  async function sendRoutine(url) {
     console.log("log button clicked");
     setLogMessage("");
     setLogError("");
@@ -195,7 +239,7 @@ export default function WorkoutPage() {
     }
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/workouts`, {
+      const response = await fetch(url, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -217,6 +261,14 @@ export default function WorkoutPage() {
         error instanceof Error ? error.message : "Failed to log session!",
       );
     }
+  }
+
+  function handleSaveRoutine() {
+    sendRoutine(`${API_BASE_URL}/api/routines`, `Saved routine!`);
+  }
+
+  function handleLogSession() {
+    sendRoutine(`${API_BASE_URL}/api/sessions`, `Logged session!`);
   }
 
   return (
@@ -315,7 +367,14 @@ export default function WorkoutPage() {
                   <button
                     className="wp-primary"
                     type="button"
-                    onClick={logSession}
+                    onClick={handleSaveRoutine}
+                  >
+                    <span>✓ Save Workout</span>
+                  </button>
+                  <button
+                    className="wp-primary"
+                    type="button"
+                    onClick={handleLogSession}
                   >
                     <span>✓ Log Session</span>
                   </button>

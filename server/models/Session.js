@@ -37,6 +37,6 @@ const workoutRoutineSchema = new mongoose.Schema(
   },
 );
 
-const WorkoutRoutine = mongoose.model("WorkoutRoutine", workoutRoutineSchema);
+const Session = mongoose.model("Session", workoutRoutineSchema);
 
-export default WorkoutRoutine;
+export default Session;

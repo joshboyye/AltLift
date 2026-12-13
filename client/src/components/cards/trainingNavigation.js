@@ -5,5 +5,5 @@ export const navigation = [
   ["workout", "My workouts", "▦"],
   ["exercise-library", "Exercise Library", "⇄"],
   ["saved-exercises", "Saved exercises", "▤"],
-  ["saved-programs", "Saved programs", "▤"],
+  ["saved-sessions", "Saved sessions", "▤"],
 ];

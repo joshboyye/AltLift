@@ -1,4 +1,4 @@
-import WorkoutRoutine from "../models/WorkoutRoutine.js";
+import WorkoutRoutine from "../models/Session.js";
 
 // Get all saved workouts of the authenticated user
 export const getWorkouts = async (req, res) => {

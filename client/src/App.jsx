@@ -4,7 +4,7 @@ import WorkoutPage from "./components/workout/WorkoutPage.jsx";
 import Equipment from "./components/equipment/Equipment.jsx";
 import Movement from "./components/movement/Movement.jsx";
 import ProfilePage from "./components/profile/ProfilePage.jsx";
-import SavedPrograms from "./components/saved-programs/SavedPrograms.jsx";
+import SavedSessions from "./components/saved-sessions/SavedSessions.jsx";
 import ExerciseLibrary from "./components/exercise-library/ExerciseLibrary.jsx";
 import SavedExercises from "./components/saved-exercises/SavedExercises.jsx";
 import ExerciseCard from "./components/cards/ExerciseCard.jsx";
@@ -182,9 +182,8 @@ function renderPage(hash) {
     return <WorkoutPage />;
   if (hash === "#gym") return <Equipment />;
   if (hash === "#movement") return <Movement />;
-  if (hash === "#saved-programs" || hash === "#programs") {
-    return <SavedPrograms />;
-  }
-  if (hash === "#workout-preview") return <WorkoutPreview />;
+  if (hash === "#saved-sessions") return <SavedSessions />;
+  // }
+  // if (hash === "#workout-preview") return <WorkoutPreview />;
   return <AuthPage brand={<Logo />} />;
 }

@@ -5,7 +5,7 @@ import {
   createWorkout,
   updateWorkout,
   deleteWorkout,
-} from "../controllers/workoutController.js";
+} from "../controllers/sessionController.js";
 
 import protect from "../middleware/authMiddleware.js";
 

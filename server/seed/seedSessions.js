@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 import dotenv from "dotenv";
 import User from "../models/User.js";
 import Exercise from "../models/Exercise.js";
-import WorkoutRoutine from "../models/WorkoutRoutine.js";
+import WorkoutRoutine from "../models/Session.js";
 
 dotenv.config();
 
@@ -15,31 +15,26 @@ const workoutData = [
         name: "Barbell Bench Press",
         sets: 3,
         reps: 10,
-        weight: 0,
       },
       {
         name: "Incline Dumbbell Press",
         sets: 3,
         reps: 10,
-        weight: 0,
       },
       {
         name: "Dumbbell Shoulder Press",
         sets: 3,
         reps: 10,
-        weight: 0,
       },
       {
         name: "Dumbbell Lateral Raise",
         sets: 3,
         reps: 12,
-        weight: 0,
       },
       {
         name: "Skull Crusher",
         sets: 3,
         reps: 12,
-        weight: 0,
       },
     ],
   },
@@ -79,7 +74,6 @@ const seedWorkoutRoutines = async () => {
           exercise: exercise._id,
           sets: exerciseData.sets,
           reps: exerciseData.reps,
-          weight: exerciseData.weight,
         });
       }
 

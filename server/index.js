@@ -8,6 +8,7 @@ import userRoutes from "./routes/userRoutes.js";
 import preferenceRoutes from "./routes/preferenceRoutes.js";
 import workoutRoutes from "./routes/workoutRoutes.js";
 import savedExerciseRoutes from "./routes/savedExerciseRoutes.js";
+import sessionRoutes from "./routes/sessionRoutes.js";
 
 const app = express();
 app.use(cors());
@@ -15,8 +16,9 @@ app.use(express.json());
 app.use("/api/exercises", exerciseRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/users", userRoutes);
-app.use("/api/preferences", preferenceRoutes)
-app.use("/api/workouts", workoutRoutes)
+app.use("/api/preferences", preferenceRoutes);
+app.use("/api/workouts", workoutRoutes);
+app.use("/api/sessions", sessionRoutes);
 app.use("/api/saved-exercises", savedExerciseRoutes);
 
 //For testing purposes
