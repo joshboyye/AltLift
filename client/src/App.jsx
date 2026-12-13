@@ -6,7 +6,6 @@ import Movement from "./components/movement/Movement.jsx";
 import ProfilePage from "./components/profile/ProfilePage.jsx";
 import SavedSessions from "./components/saved-sessions/SavedSessions.jsx";
 import ExerciseLibrary from "./components/exercise-library/ExerciseLibrary.jsx";
-import SavedExercises from "./components/saved-exercises/SavedExercises.jsx";
 import ExerciseCard from "./components/cards/ExerciseCard.jsx";
 import { Fragment, useEffect, useState } from "react";
 import {
@@ -176,7 +175,6 @@ export default function App() {
 function renderPage(hash) {
   if (hash === "#profile") return <ProfilePage />;
   if (hash === "#exercise-library") return <ExerciseLibrary />;
-  // if (hash === "#saved-exercises") return <SavedExercises />;
   if (hash === "#workout" || hash === "#workout-routine")
     return <WorkoutPage />;
   if (hash === "#gym") return <Equipment />;
