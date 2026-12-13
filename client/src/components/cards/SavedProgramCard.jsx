@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { API_BASE_URL, getAuthHeaders } from "../../api.js";
-import "./SavedRoutineCard.css";
+import "./SavedProgramCard.css";
 const STORAGE_KEY = "altlift_workouts";
-const ROUTINE_API_URL = `${API_BASE_URL}/api/workouts`;
+const ROUTINE_API_URL = `${API_BASE_URL}/api/sessions`;
 
 export default function SavedRoutineCard() {
   const [routines, setRoutines] = useState([]);
