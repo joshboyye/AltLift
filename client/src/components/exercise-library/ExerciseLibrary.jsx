@@ -183,7 +183,7 @@ export default function ExerciseLibrary() {
               Exercise library
             </h1>
             <p className="exercise-library-subtitle">
-              Browse available exercises and filter by muscle or search term.
+              Browse available exercises and filter by muscle, favorites or search term.
             </p>
           </div>
 
