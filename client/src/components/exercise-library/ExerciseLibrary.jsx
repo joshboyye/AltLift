@@ -11,6 +11,7 @@ import ExerciseCard from "../cards/ExerciseCard.jsx";
 import { readPreferences } from "../cards/preferenceStorage.js";
 import { preferenceConflicts } from "../cards/swapFilters.js";
 import { API_BASE_URL } from "../../api.js";
+import "../cards/ExerciseCard.css";
 import {
   readRoutineNames,
   readRoutineItems,
@@ -183,12 +184,15 @@ export default function ExerciseLibrary() {
               Exercise library
             </h1>
             <p className="exercise-library-subtitle">
-              Browse available exercises and filter by muscle, favorites or search term.
+              Browse available exercises and filter by muscle, favorites or
+              search term.
             </p>
           </div>
 
           <div className="filter-field">
             <div className="search-box">
+              <label className="tf-field">Search for exercises </label>
+
               <input
                 id="search-exercises"
                 type="search"
@@ -199,6 +203,8 @@ export default function ExerciseLibrary() {
             </div>
 
             <div className="muscle-dropdown">
+              <label className="tf-field">Group by </label>
+
               <select
                 id="filter-muscle"
                 value={selectedMuscle}
@@ -211,26 +217,30 @@ export default function ExerciseLibrary() {
                 ))}
               </select>
             </div>
-            <div className="muscle-dropdown">
-              <select
+
+            <div className="favorites-toggle">
+              <button
                 id="filter-favorites"
-                aria-label="Show favorites"
-                value={favoritesOnly ? "favorites" : "all"}
-                onChange={(e) =>
-                  setFavoritesOnly(e.target.value === "favorites")
-                }
+                type="button"
+                className={`favorite-button ${favoritesOnly ? "is-favorite" : ""}`}
+                aria-pressed={favoritesOnly}
+                aria-label="Show favorites only"
+                onClick={() => setFavoritesOnly((value) => !value)}
               >
-                <option value="all">All exercises</option>
-                <option value="favorites">Favorites</option>
-              </select>
+                <svg
+                  className="favorite-icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" />
+                </svg>
+              </button>
             </div>
-            <label
-              className="session-dropdown-caption"
-              htmlFor="filter-session"
-            >
-              Add to:
-            </label>
+
             <div className="session-dropdown">
+              <label className="tf-field" htmlFor="filter-session">
+                Add to
+              </label>
               <select
                 id="filter-session"
                 value={selectedSession}

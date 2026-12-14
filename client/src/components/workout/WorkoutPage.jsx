@@ -360,7 +360,7 @@ export default function WorkoutPage() {
               <header className="routine-header">
                 {routineNames.length > 0 && (
                   <div className="routine-dropdown">
-                    <label htmlFor="filter-routine">Select a workout: </label>
+                    <label htmlFor="filter-routine">Select a workout</label>
                     <select
                       id="filter-routine"
                       value={activeRoutine}

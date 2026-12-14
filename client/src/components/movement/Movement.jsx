@@ -76,9 +76,7 @@ export default function Movement() {
             </div>
           )}
           <form className="tf-card tf-form" onSubmit={handleSave}>
-            <h3>
-              <strong>Movement &amp; mobility flags</strong>
-            </h3>
+            <h3 className="wp-intro">Movement &amp; mobility flags</h3>
             <fieldset className="tf-patterns">
               {movementOptions.map((pattern) => (
                 <label className="tf-checkbox" key={pattern}>

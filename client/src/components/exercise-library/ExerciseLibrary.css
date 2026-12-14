@@ -42,7 +42,7 @@
 .filter-field {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 20px;
   max-width: 1120px;
 }
 
@@ -125,4 +125,18 @@
   .session-dropdown-caption {
     margin-left: 0;
   }
+}
+
+.favorites-toggle {
+  align-self: end;
+  padding-bottom: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-left: 0;
+  margin-left: -15px;
+}
+
+.favorites-toggle .favorite-button {
+  background: transparent;
 }

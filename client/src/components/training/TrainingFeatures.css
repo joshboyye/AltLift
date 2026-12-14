@@ -166,14 +166,14 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 16px;
+  gap: 15px;
   padding-bottom: 6px;
   border-bottom: 1px solid #dce4d2;
 }
 .routine-dropdown {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 9px;
 }
 
 .routine-form-error {
@@ -187,11 +187,12 @@
   gap: 12px;
 }
 .routine-dropdown label {
-  color: #34482b;
-  font-weight: 600;
+  color: #647b52;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.6;
 }
 .routine-dropdown select {
-  min-width: 150px;
   height: 46px;
   border: 1px solid #dce4d2;
   border-radius: 6px;
