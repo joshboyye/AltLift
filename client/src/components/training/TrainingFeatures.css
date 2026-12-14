@@ -939,6 +939,11 @@ ol.tf-exercise-list {
   .tf-dialog h2 {
     font-size: 24px;
   }
+  .routine-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
 }
 @media (max-width: 420px) {
   .tf-columns {
