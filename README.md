@@ -8,11 +8,13 @@ Built for CSCI 39548 at Hunter College.
 
 ## Features
 
-- **Exercise library** — Browse exercises, see their muscle groups and equipment requirements, and save favorites.
+- **Exercise library** — Browse exercises, see their muscle groups and equipment requirements, and save favorites. Allows users to favorite exercise and filter groups by them.
 - **Workout builder** — Create named routines, add exercises, and edit sets and reps. The workout builder stores routines in the current browser.
-- **Exercise swaps** — Find alternatives that match the original movement pattern and fit your available equipment and movement preferences.
+- **Exercise swaps** — Find alternatives that match the original movement pattern and fit your available equipment and movement preferences. 
 - **Accounts and training preferences** — Register or sign in, edit your profile, and save equipment and movement preferences. Signed-in users can save favorite exercises through the API.
-- **Sample workout preview** — Open `/#workout-preview` to try the local workout generator. It uses exercise templates and filtering rules.
+-**Saved Sessions**--
+Lets users track prior sessions logged.
+
 
 ## Tech stack
 
