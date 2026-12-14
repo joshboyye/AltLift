@@ -12,7 +12,7 @@ Built for CSCI 39548 at Hunter College.
 - **Workout builder** — Create named routines, add exercises, and edit sets and reps. The workout builder stores routines in the current browser.
 - **Exercise swaps** — Find alternatives that match the original movement pattern and fit your available equipment and movement preferences. 
 - **Accounts and training preferences** — Register or sign in, edit your profile, and save equipment and movement preferences. Signed-in users can save favorite exercises through the API.
--**Saved Sessions**--
+- **Saved Sessions** —
 Lets users track prior sessions logged.
 
 
