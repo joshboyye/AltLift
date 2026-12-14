@@ -170,6 +170,7 @@
   padding-bottom: 6px;
   border-bottom: 1px solid #dce4d2;
 }
+
 .routine-dropdown {
   display: flex;
   flex-direction: column;
@@ -999,6 +1000,11 @@ ol.tf-exercise-list {
   }
   .tf-pill {
     font-size: 7px;
+  }
+  .routine-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
   }
 }
 .tf-main .wp-container h1.page-slogan {

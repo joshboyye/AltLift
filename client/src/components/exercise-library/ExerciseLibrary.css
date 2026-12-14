@@ -114,7 +114,13 @@
   }
 
   .filter-field {
+    display: flex;
     flex-wrap: wrap;
+    gap: 10px 19px;
+  }
+
+  .filter-field .tf-field {
+    margin: auto;
   }
 
   .search-box {

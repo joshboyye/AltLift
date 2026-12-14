@@ -28,11 +28,11 @@ export default function TrainingSidebar({ activePage }) {
             {label}
           </a>
         ))}
-      </nav>
 
-      <button className="tf-account" type="button" onClick={handleSignOut}>
-        Sign out
-      </button>
+        <button className="tf-account" type="button" onClick={handleSignOut}>
+          Sign out
+        </button>
+      </nav>
     </aside>
   );
 }

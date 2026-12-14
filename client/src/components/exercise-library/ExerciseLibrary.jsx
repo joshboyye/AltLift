@@ -191,7 +191,7 @@ export default function ExerciseLibrary() {
 
           <div className="filter-field">
             <div className="search-box">
-              <label className="tf-field">Search for exercises </label>
+              <label className="tf-field">Search</label>
 
               <input
                 id="search-exercises"
