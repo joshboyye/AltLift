@@ -1,3 +1,4 @@
+// Training rules shared by the workout, equipment, preference, and saved-program screens.
 import {
   defaultProfile,
   isProfile,
@@ -7,7 +8,9 @@ import {
   alternativesFor,
 } from "./workoutData.js";
 
+// The localStorage entry used for this version of the training data.
 export const storageKey = "altlift-training-v2";
+// Movement-pattern names that can be excluded by the preference checkboxes.
 export const movementOptions = [
   "Vertical push",
   "Lunge",
@@ -20,6 +23,7 @@ export const movementOptions = [
   "Core",
   "Isolation",
 ];
+// Default data shape for a new visitor: profile, gym, exclusions, saved programs, history, and active workout.
 export const initialTraining = {
   profile: {
     ...defaultProfile,
@@ -36,6 +40,7 @@ export const initialTraining = {
   active: null,
 };
 
+// Check the shape of loaded browser data before the UI relies on it. This does not authenticate a user.
 export function isTraining(value) {
   return (
     !!value &&
@@ -63,6 +68,7 @@ export function isTraining(value) {
   );
 }
 
+// Allow an exercise only when its equipment and experience level fit and its movement is not excluded.
 export function allowedExercise(exercise, profile, flags) {
   return (
     !!exercise &&
@@ -72,6 +78,7 @@ export function allowedExercise(exercise, profile, flags) {
   );
 }
 
+// Generate a local sample plan, then remove exercises blocked by movement preferences.
 export function createLocalWorkout(profile, flags) {
   const workout = buildWorkout(profile);
   return {
@@ -82,6 +89,7 @@ export function createLocalWorkout(profile, flags) {
   };
 }
 
+// Filter same-pattern alternatives by saved preferences and remove exercises already in the workout.
 export function eligibleSwaps(workout, exerciseId, profile, flags) {
   return alternativesFor(
     exerciseId,
@@ -94,6 +102,7 @@ export function eligibleSwaps(workout, exerciseId, profile, flags) {
   );
 }
 
+// Return existing workout items that conflict with the current setup so the UI can explain the problem.
 export function blockedItems(workout, profile, flags) {
   return workout.items.filter(
     (item) => !allowedExercise(exerciseById(item.exerciseId), profile, flags),
